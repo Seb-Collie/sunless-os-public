@@ -1,0 +1,2 @@
+/* Suspend decoration when a replacement scene or Command owns the view. */
+#world.atlas-ready>svg *,#interior.film-ready>svg *,body.command-open #world *,body.command-open #interior *,body.command-open #shadowDock *,html.scene-background #world *,html.scene-background #interior *,html.scene-background #shadowDock *,html.scene-background #panelContent *{animation-play-state:paused!important}

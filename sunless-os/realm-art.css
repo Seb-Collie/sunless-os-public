@@ -1,0 +1,37 @@
+/* Original architectural dioramas. Atmosphere never carries task progress. */
+#world{background:radial-gradient(ellipse at 53% 42%,#202e32 0,#101b24 43%,#080e15 88%)}
+#realm .land{filter:drop-shadow(0 5px 3px #0005) drop-shadow(0 27px 18px #01050bd9);transition:filter .5s ease,translate .5s cubic-bezier(.2,.75,.25,1)}
+#realm .hub-label{font-size:18px;letter-spacing:.7px;fill:#d4ddd0;text-shadow:0 2px 7px #07171f}
+#realm .hub-subtitle{font-size:9px;letter-spacing:2.6px;fill:#90aaa2}
+#realm .hub:hover .land,#realm .hub:focus-visible .land{translate:0 -5px;filter:drop-shadow(0 8px 5px #0007) drop-shadow(0 32px 22px #01050bdd) drop-shadow(0 0 10px #b6c49b14)}
+#realm .hub:hover .hub-label{fill:#ead8ad}
+#interior{background:radial-gradient(ellipse at 53% 42%,#242b2d,#0b131b 67%,#070b12)}
+#interior[data-realm="0"]{background:radial-gradient(ellipse at 53% 37%,#343229,#141c22 49%,#080d15 90%)}
+#interior[data-realm="1"]{background:radial-gradient(ellipse at 52% 34%,#2c3c32,#111f23 54%,#090f17 90%)}
+#interior[data-realm="2"]{background:radial-gradient(ellipse at 53% 32%,#253449,#111d2c 55%,#080e1a 90%)}
+#interior[data-realm="3"]{background:radial-gradient(ellipse at 53% 35%,#25392e,#101e1f 55%,#080f16 90%)}
+#interior[data-realm="4"]{background:radial-gradient(ellipse at 53% 38%,#3b3028,#1f2225 50%,#0c1017 90%)}
+#interior[data-realm="5"]{background:radial-gradient(ellipse at 53% 32%,#302e43,#191d2d 55%,#090e19 90%)}
+.realm-art{pointer-events:none!important}
+.art-architecture{filter:drop-shadow(0 14px 15px #0003)}
+.art-station-object{transition:translate .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 6px 5px #0003)}
+.station:hover .art-station-object,.station:focus-visible .art-station-object{translate:0 -5px}
+#interior .station .art-station-label{font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:1.4px;fill:#b6bbb3;paint-order:stroke;stroke:#101820;stroke-width:3px}
+.art-glimmer{animation:art-lantern 4s ease-in-out infinite alternate}
+.art-waterfall{animation:art-water 4s ease-in-out infinite alternate}
+.art-embers{animation:art-embers 5s ease-in-out infinite}
+.art-orbit{animation:art-orbit 80s linear infinite}
+.art-ripple{animation:art-ripple 7s ease-in-out infinite;transform-origin:650px 400px}
+.art-lightshafts{animation:art-light 13s ease-in-out infinite alternate}
+.art-suspended{animation:art-suspend 8s ease-in-out infinite}
+.art-flame{animation:art-flame 3s ease-in-out infinite alternate;transform-origin:650px 360px}
+.realm-paused .realm-art *,.realm-paused .art-lightshafts{animation-play-state:paused!important}
+@keyframes art-lantern{from{opacity:.08}to{opacity:.24}}
+@keyframes art-water{from{opacity:.45}to{opacity:.9}}
+@keyframes art-embers{0%{opacity:0;transform:translateY(9px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes art-orbit{to{transform:rotate(360deg)}}
+@keyframes art-ripple{0%,100%{transform:scale(.85);opacity:.2}50%{transform:scale(1.05);opacity:.6}}
+@keyframes art-light{from{opacity:.4}to{opacity:1}}
+@keyframes art-suspend{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes art-flame{from{transform:scale(.96,1);opacity:.65}to{transform:scale(1.04,1.08);opacity:1}}
+@media(prefers-reduced-motion:reduce){.realm-art *,.art-lightshafts{animation:none!important}.art-station-object,#realm .land{transition:none!important}}

@@ -1,0 +1,87 @@
+/* Premium cartoon silhouettes, seen directly from above. */
+:root{--td-motion-rate:1}
+.td-character{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;flex-shrink:0}
+.td-character .td-core{transform-origin:0 5px;animation:td-idle calc(5s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-contact{transform-origin:0 7px;animation:td-contact calc(5s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-head{transform-origin:0 -15px;animation:td-look calc(9s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-cape{transform-origin:0 -10px;animation:td-cloth calc(6s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-saint-blade{transform-origin:30px 18px;animation:td-blade calc(8s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-saint-shield{transform-origin:-14px 5px;animation:td-shield calc(7s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-serpent-coil{transform-origin:0 14px;animation:td-coil calc(6s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-serpent-head{transform-origin:23px -22px;animation:td-serpent-look calc(7s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-tongue{transform-origin:22px -49px;animation:td-tongue calc(6s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-nightmare-head{transform-origin:0 -14px;animation:td-steed-look calc(8s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-nightmare-tail{transform-origin:0 30px;animation:td-tail calc(5s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-nightmare-legs{transform-origin:0 7px;animation:td-hooves calc(7s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-fiend-hammer{transform-origin:-31px 17px;animation:none}
+.td-character .td-fiend-core{animation:td-warmth calc(4s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-mimic-lid{transform-origin:0 -22px;animation:td-lid calc(7s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-mimic-feet{transform-origin:0 0;animation:td-feet calc(7s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-wisp-core{transform-origin:0 0;animation:td-spirit calc(5s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-wisp-orbit{transform-origin:0 0;animation:td-orbit calc(22s * var(--td-motion-rate)) linear infinite}
+.td-character .td-sunless-mantle{transform-origin:0 -17px;animation:td-cloth calc(7s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character .td-sunless-rune{transform-origin:0 15px;animation:td-rune calc(8s * var(--td-motion-rate)) ease-in-out infinite}
+.td-character-host{isolation:isolate}
+/* Keep the helper's centred hit target fixed while it is being pressed. */
+.topdown button.film-helper:active:not(:disabled){transform:translate(-50%,-50%)}
+/* Motion reflects the real actor state supplied by the room; these gestures never drive it. */
+[data-topdown-motion=walking] .td-character .td-core{animation:td-walk calc(.65s * var(--td-motion-rate)) ease-in-out infinite}
+[data-topdown-motion=walking] .td-character .td-cape,[data-topdown-motion=walking] .td-character .td-sunless-mantle{animation-duration:calc(1.3s * var(--td-motion-rate))}
+[data-topdown-motion=walking] .td-character .td-nightmare-legs{animation:td-stride calc(.5s * var(--td-motion-rate)) ease-in-out infinite}
+[data-topdown-motion=walking] .td-character .td-serpent-coil{animation-duration:calc(1.1s * var(--td-motion-rate))}
+[data-topdown-motion=walking] .td-character .td-mimic-feet{animation-duration:calc(.7s * var(--td-motion-rate))}
+/* Require both a confirmed active status and its observed phase on the same host.
+   Every silhouette shares the core gesture; tools only strike during execution.
+   Reading scans, writing traces short strokes, execution recoils, delegation
+   turns toward recipients, and review leans in before a deliberate nod. */
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=reading] .td-character .td-core{animation:td-reading calc(4.8s * var(--td-motion-rate)) ease-in-out infinite}
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=writing] .td-character .td-core{animation:td-writing calc(3.2s * var(--td-motion-rate)) ease-in-out infinite}
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=executing] .td-character .td-core{animation:td-executing calc(2.8s * var(--td-motion-rate)) ease-in-out infinite}
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=delegating] .td-character .td-core{animation:td-delegating calc(5.6s * var(--td-motion-rate)) ease-in-out infinite}
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=reviewing] .td-character .td-core{animation:td-reviewing calc(5.2s * var(--td-motion-rate)) ease-in-out infinite}
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=reading] .td-character :is(.td-head,.td-serpent-head,.td-nightmare-head,.td-mimic-lid){animation:td-read-scan calc(4.8s * var(--td-motion-rate)) ease-in-out infinite}
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=writing] .td-character :is(.td-saint-blade,.td-sunless-rune){animation:td-write-stroke calc(3.2s * var(--td-motion-rate)) ease-in-out infinite}
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=executing] .td-character .td-fiend-hammer{animation:td-hammer-work calc(2.8s * var(--td-motion-rate)) ease-in-out infinite}
+:is([data-topdown-status=working],[data-topdown-status=running])[data-topdown-motion=reviewing] .td-character :is(.td-head,.td-serpent-head,.td-nightmare-head,.td-mimic-lid){animation:td-review-nod calc(5.2s * var(--td-motion-rate)) ease-in-out infinite}
+/* Unconfirmed or interrupted work never retains a productive pose or gait. */
+:is([data-topdown-status=blocked],[data-topdown-status=failed],[data-topdown-status=stale],[data-topdown-status=unknown]) .td-character,
+:is([data-topdown-status=blocked],[data-topdown-status=failed],[data-topdown-status=stale],[data-topdown-status=unknown]) .td-character *{animation:none!important}
+.td-character-host:hover .td-core,button:focus-visible .td-character .td-core{filter:brightness(1.08)}
+#panel .td-character-profile{position:relative;display:flex;align-items:center;gap:15px;margin:0 0 19px;padding:0 0 18px;border-bottom:1px solid #a9bb9a24;isolation:isolate}
+#panel .td-character-medal{display:grid;place-items:center;flex:0 0 88px;width:88px;height:88px;padding:4px;border:1px solid #bdc9ad2b;border-radius:50%;background:radial-gradient(circle at 40% 32%,#b7c49e18,#182b3222 60%,#07151e15);box-shadow:inset 0 1px #e6e8cc0c,0 4px 10px #020a121c}
+#panel .td-character-profile figcaption{position:static;max-width:135px;margin:0;color:var(--character-color,#c9c5a1);font:10px/1.7 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:1.4px;text-transform:uppercase;text-align:left;text-shadow:none}
+#panel .td-character-profile .td-character{width:80px;height:80px;filter:none}
+.resident .shadow-icon.td-character-host{display:block;flex:0 0 35px;width:35px;height:35px}
+.dock-portrait .td-character{object-fit:contain}
+@keyframes td-idle{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@keyframes td-walk{0%,100%{transform:translateX(-.9px) rotate(-1deg)}50%{transform:translateX(.9px) rotate(1deg)}}
+@keyframes td-stride{0%,100%{transform:skewY(-4deg)}50%{transform:skewY(4deg)}}
+@keyframes td-reading{0%,12%,100%{transform:rotate(-2deg)}48%,64%{transform:rotate(2deg)}}
+@keyframes td-writing{0%,12%,80%,100%{transform:translate(0,0)}22%,44%,66%{transform:translate(1.5px,-.6px)}32%,54%{transform:translate(-1px,0)}}
+@keyframes td-executing{0%,38%,75%,100%{transform:translateY(0) scale(1)}48%{transform:translateY(-1px) scale(.99)}58%{transform:translateY(1.6px) scale(1.02)}}
+@keyframes td-delegating{0%,12%,92%,100%{transform:rotate(0)}28%,40%{transform:rotate(-5deg)}62%,74%{transform:rotate(5deg)}}
+@keyframes td-reviewing{0%,12%,88%,100%{transform:translateY(0)}30%,52%{transform:translateY(-1.8px)}64%{transform:translateY(.7px)}74%{transform:translateY(-.6px)}}
+@keyframes td-read-scan{0%,12%,100%{transform:rotate(-3deg)}48%,64%{transform:rotate(3deg)}}
+@keyframes td-write-stroke{0%,12%,80%,100%{transform:rotate(0)}22%,44%,66%{transform:rotate(-3deg)}32%,54%{transform:rotate(2deg)}}
+@keyframes td-review-nod{0%,52%,88%,100%{transform:translateY(0)}64%{transform:translateY(1.4px)}74%{transform:translateY(-.6px)}}
+@keyframes td-hammer-work{0%,15%,100%{transform:rotate(0)}45%{transform:rotate(-13deg)}57%{transform:rotate(8deg)}67%{transform:rotate(3deg)}}
+@keyframes td-contact{0%,100%{opacity:.9}50%{opacity:.78}}
+@keyframes td-look{0%,20%,100%{transform:rotate(0)}40%{transform:rotate(-3deg)}72%{transform:rotate(2deg)}}
+@keyframes td-cloth{0%,100%{transform:skewX(-.8deg)}50%{transform:skewX(1.2deg)}}
+@keyframes td-blade{0%,35%,100%{transform:rotate(0)}53%{transform:rotate(-5deg)}65%{transform:rotate(2deg)}}
+@keyframes td-shield{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+@keyframes td-coil{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.98)}}
+@keyframes td-serpent-look{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(4deg)}}
+@keyframes td-tongue{0%,65%,82%,100%{opacity:.3;transform:scaleY(.6)}70%,76%{opacity:1;transform:scaleY(1.1)}}
+@keyframes td-steed-look{0%,100%{transform:rotate(0)}35%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+@keyframes td-tail{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes td-hooves{0%,50%,100%{transform:scaleX(1)}70%{transform:scaleX(1.03)}}
+@keyframes td-warmth{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes td-lid{0%,22%,100%{transform:translateY(0) rotate(0)}40%,55%{transform:translateY(-1.5px) rotate(-1deg)}70%{transform:translateY(.5px)}}
+@keyframes td-feet{0%,22%,100%{transform:scaleX(1)}40%,55%{transform:scaleX(1.035)}}
+@keyframes td-spirit{0%,100%{transform:scale(.97) rotate(-3deg)}50%{transform:scale(1.035) rotate(3deg)}}
+@keyframes td-orbit{to{transform:rotate(360deg)}}
+@keyframes td-rune{0%,100%{transform:rotate(-6deg);opacity:.85}50%{transform:rotate(6deg);opacity:1}}
+.realm-paused .td-character,.realm-paused .td-character *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.td-character,.td-character *{animation:none!important;transition:none!important}}
+@media(max-width:700px){#panel .td-character-medal{flex-basis:74px;width:74px;height:74px}#panel .td-character-profile .td-character{width:68px;height:68px}#panel .td-character-profile{gap:12px;margin-bottom:16px;padding-bottom:16px}#panel .td-character-profile figcaption{font-size:9px;letter-spacing:1px}}

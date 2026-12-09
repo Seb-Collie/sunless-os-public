@@ -1,0 +1,86 @@
+/* Cinematic shadow inspection. Presentation only: existing controls and nodes stay intact. */
+#panel:has(.character-profile){
+ --inspection-accent:#d8c69e;--inspection-scene:url('assets/interiors/spire.png');
+ width:386px;padding:30px 27px 25px;border-color:#cabf9c36;border-radius:15px;
+ background:radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--inspection-accent) 7%,transparent),transparent 44%),linear-gradient(160deg,#1b282cfb,#0c171ffb 65%);
+ box-shadow:0 32px 85px #0009,0 9px 25px #0005,inset 0 1px #e8dfbd12;
+ scrollbar-gutter:stable;scrollbar-color:#77887f66 transparent;overscroll-behavior:contain;
+}
+#panel:has(.sculpted-profile[src$='/saint.png']){--inspection-accent:#c7d9bf;--inspection-scene:url('assets/interiors/castle.png')}
+#panel:has(.sculpted-profile[src$='/serpent.png']){--inspection-accent:#90d8e5;--inspection-scene:url('assets/interiors/isles.png')}
+#panel:has(.sculpted-profile[src$='/nightmare.png']){--inspection-accent:#bca2e5;--inspection-scene:url('assets/interiors/mountains.png')}
+#panel:has(.sculpted-profile[src$='/fiend.png']){--inspection-accent:#edb07b;--inspection-scene:url('assets/interiors/forge.png')}
+#panel:has(.sculpted-profile[src$='/mimic.png']){--inspection-accent:#a8cfad;--inspection-scene:url('assets/interiors/temple.png')}
+#panel:has(.sculpted-profile[src$='/wisp.png']){--inspection-accent:#8ee6d4;--inspection-scene:url('assets/interiors/isles.png')}
+#panel:has(.sculpted-profile[src$='/sunless.png']){--inspection-accent:#e4cb8f;--inspection-scene:url('assets/interiors/spire.png')}
+#panel:has(.character-profile):before{z-index:3;left:0;right:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--inspection-accent) 45%,transparent),transparent)}
+#panel:has(.character-profile) .close{top:12px;right:12px;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid #dedcca26;border-radius:50%;background:#09151be3;color:#e3e5d9;box-shadow:0 5px 16px #0005;z-index:5;backdrop-filter:blur(12px)}
+#panel:has(.character-profile) .close:hover{background:#2b383be8;border-color:var(--inspection-accent)}
+#panel .character-profile{position:relative;margin:-30px -27px 23px;isolation:isolate}
+#panel .character-portrait-stage,#panel .character-portrait-stage:has(.sculpted-profile){
+ height:280px;padding:21px 0 27px;border:0;border-radius:14px 14px 0 0;
+ background:#111d24;box-shadow:none;isolation:isolate;
+}
+#panel .character-portrait-stage:before{
+ content:'';position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;
+ background:linear-gradient(180deg,#07111920,#08131b55 55%,#101c23e8),var(--inspection-scene);
+ background-size:cover;background-position:50% 52%;filter:brightness(.66) saturate(.65);transform:scale(1.03);z-index:0;
+}
+#panel .character-portrait-stage:after{
+ content:'';position:absolute;inset:0;border:0;clip-path:none;border-radius:0;pointer-events:none;z-index:2;
+ background:linear-gradient(180deg,#08111910,transparent 36%,#111e2522 71%,#142128 100%),linear-gradient(90deg,#0a151b75,transparent 30%,transparent 70%,#0a151b75);
+}
+#panel .character-portrait-stage .sculpted-profile{
+ position:relative;z-index:1;max-width:76%;height:100%;object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 13px 8px #000b) drop-shadow(0 0 15px color-mix(in srgb,var(--inspection-accent) 12%,transparent));
+}
+#panel .character-portrait-stage>.shadow-portrait{height:225px;width:204px;z-index:1;filter:drop-shadow(0 13px 9px #0009)}
+#panel .character-index{left:19px;top:18px;bottom:auto;z-index:3;font:8px ui-monospace,SFMono-Regular,monospace;letter-spacing:1.8px;color:#b6bdb0;opacity:.8}
+#panel .character-profile figcaption{position:absolute;left:27px;right:27px;bottom:9px;z-index:3;margin:0;text-align:left;font:9px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:2.2px;color:var(--inspection-accent);text-shadow:0 2px 7px #0008}
+#panel:has(.character-profile) #panelContent>.eyebrow{display:block;font-size:8px;letter-spacing:2.1px;color:#91a7a6;margin:0 0 7px}
+#panel:has(.character-profile) h2{font:normal 41px/1.03 Georgia,serif;letter-spacing:-1.1px;color:#ece8dc;margin:0 0 12px}
+#panel:has(.character-profile) #homeHub{display:inline-flex;align-items:center;gap:9px;margin:0;padding:6px 9px;border:1px solid #b6c1ab25;border-radius:5px;background:#93ac9708;color:#bdc8b9;font-size:10px;line-height:1.4}
+#panel:has(.character-profile) #homeHub:after{content:'↗';font-size:12px;color:var(--inspection-accent)}
+#panel:has(.character-profile) #homeHub:hover{background:#b3c3a610;border-color:#b6c1ab60}
+#panel:has(.character-profile) .description{font-size:12px;line-height:1.8;color:#acbcb7;margin:15px 0 0;max-width:32ch}
+#panel:has(.character-profile) .rule{margin:22px 0 20px;background:linear-gradient(90deg,color-mix(in srgb,var(--inspection-accent) 28%,transparent),#a3b49b0b 70%,transparent)}
+#panel:has(.character-profile) #panelContent>.label{font:9px/1.4 -apple-system,sans-serif;letter-spacing:2px;color:#b7c0b3;margin:0 0 11px}
+#panel:has(.character-profile) #agentTasks{display:grid;gap:10px}
+#panel:has(.character-profile) .task-card{
+ position:relative;margin:0;padding:16px 15px 14px;border:1px solid #a0b09a24;border-radius:10px;
+ background:linear-gradient(125deg,#273a3a48,#15252d4d 67%);box-shadow:0 5px 17px #0002,inset 0 1px #e7e3c807;
+ color:#e2e5da;font-size:13px;font-weight:500;line-height:1.65;overflow-wrap:anywhere;
+}
+#panel:has(.character-profile) .task-card:before{content:'';position:absolute;left:0;top:15px;width:2px;height:24px;background:var(--inspection-accent);opacity:.45;border-radius:0 2px 2px 0}
+#panel:has(.character-profile) .task-meta{display:flex;align-items:center;gap:8px;margin:11px 0 10px;text-transform:none;letter-spacing:.25px;font-size:9px;font-weight:400;color:#adbfaf;line-height:1.5}
+#panel:has(.character-profile) .task-meta>span{max-width:100%;display:inline-block;border:1px solid #afbea526;border-radius:4px;padding:3px 6px;background:#7e9b8309;overflow-wrap:anywhere}
+#panel:has(.character-profile) .task-detail{font-size:12px;font-weight:400;color:#acbdb6;line-height:1.75;margin:0 0 10px;white-space:pre-line}
+#panel:has(.character-profile) .task-card>.muted{display:block;font-size:9px;font-weight:400;color:#8ca4a4;line-height:1.6}
+#panel:has(.character-profile) .artifact-link{
+ width:100%;min-height:36px;display:flex;align-items:center;gap:10px;text-align:left;margin:12px 0 0;padding:8px 10px;border:1px solid #a7b69e2b;border-radius:6px;
+ background:#9daf9809;color:#c4d0be;font-size:10px;font-weight:400;line-height:1.5;overflow-wrap:anywhere;box-shadow:inset 0 1px #e3e7ca04;
+}
+#panel:has(.character-profile) .artifact-link:after{content:'↗';margin-left:auto;color:var(--inspection-accent);font-size:14px;flex-shrink:0}
+#panel:has(.character-profile) .artifact-link:hover{border-color:#b5c1a85c;background:#bac9ac12;color:#e2e6d7}
+#panel:has(.character-profile) #newTask{margin-top:21px;padding:11px 13px;min-height:41px;background:linear-gradient(115deg,#dbceb0,#bfb08e);border-color:#decda650;border-radius:7px;color:#18262a;box-shadow:0 4px 15px #0003,inset 0 1px #fff4;font-size:11px;letter-spacing:.15px}
+#panel:has(.character-profile) #newTask:hover{background:linear-gradient(115deg,#e7dcc0,#d1c09a)}
+#panel:has(.character-profile) .panel-note{font-size:10px;line-height:1.7;color:#91a7a7;margin:13px 0 0}
+#panel:has(.character-profile) #agentTasks>.muted{padding:13px 0;font-size:12px;color:#9eb3ad;margin:0}
+#panel:has(.character-profile) button:focus-visible{outline:2px solid var(--inspection-accent);outline-offset:3px}
+@media(max-width:1100px) and (min-width:701px){#panel:has(.character-profile){width:345px;padding:27px 23px 23px}#panel .character-profile{margin:-27px -23px 21px}#panel .character-profile figcaption{left:23px;right:23px}#panel .character-portrait-stage,#panel .character-portrait-stage:has(.sculpted-profile){height:252px}#panel:has(.character-profile) h2{font-size:37px}}
+@media(max-width:700px){
+ #panel:has(.character-profile){left:70px;right:12px;top:112px;bottom:68px;width:auto;max-height:none;padding:24px 18px 21px;border-radius:12px}
+ #panel .character-profile{margin:-24px -18px 20px}#panel .character-portrait-stage,#panel .character-portrait-stage:has(.sculpted-profile){height:211px;padding:17px 0 24px;border-radius:11px 11px 0 0}
+ #panel .character-profile figcaption{left:18px;right:18px;bottom:8px;font-size:8px;letter-spacing:1.5px}#panel .character-index{left:15px;top:14px;font-size:7px;letter-spacing:1.5px}
+ #panel:has(.character-profile) h2{font-size:35px;margin-bottom:10px}#panel:has(.character-profile) .description{font-size:11px;line-height:1.8;margin-top:13px}
+ #panel:has(.character-profile) .rule{margin:19px 0 17px}#panel:has(.character-profile) .task-card{padding:13px 12px 12px;font-size:12px}#panel:has(.character-profile) .task-detail{font-size:11px;line-height:1.75}#panel:has(.character-profile) .task-meta{font-size:8px;margin-top:9px}#panel:has(.character-profile) .task-card>.muted{font-size:8px}
+ #panel:has(.character-profile) .artifact-link{font-size:10px;min-height:44px}#panel:has(.character-profile) .close{width:44px;height:44px;top:10px;right:10px}
+}
+@media(max-height:730px) and (min-width:701px){#panel .character-portrait-stage,#panel .character-portrait-stage:has(.sculpted-profile){height:210px;padding-top:14px}#panel .character-profile{margin-bottom:18px}#panel:has(.character-profile) h2{font-size:34px}#panel:has(.character-profile) .description{font-size:11px}.character-profile figcaption{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#panel:has(.character-profile),#panel:has(.character-profile) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep the existing close action reachable while a long task list scrolls. */
+#panel:has(.character-profile){display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+#panel:has(.character-profile) #panelContent{grid-area:1/1;min-width:0}
+#panel:has(.character-profile) .close{grid-area:1/1;position:sticky;justify-self:end;align-self:start;top:12px;right:auto;margin:-18px -15px -12px 0}
+@media(max-width:1100px) and (min-width:701px){#panel:has(.character-profile) .close{margin:-15px -11px -15px 0}}
+@media(max-width:700px){#panel:has(.character-profile) .close{top:10px;margin:-14px -8px -15px 0}}

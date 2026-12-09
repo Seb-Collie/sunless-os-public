@@ -1,0 +1,192 @@
+.core-activity-stream {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  font-size: 0.8125rem;
+}
+
+.core-activity-stream > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.core-activity-stream > summary::-webkit-details-marker {
+  display: none;
+}
+
+.core-activity-stream .cas-title {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+}
+
+.core-activity-stream .cas-hint {
+  opacity: 0.55;
+  font-size: 0.6875rem;
+}
+
+.core-activity-stream .cas-evidence-marker {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--core-color-accent, #8ebfa6);
+  opacity: 0;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.core-activity-stream .cas-evidence-marker[data-evidence-cue="progress"] {
+  animation: sunless-activity-evidence var(--core-motion-duration-normal, 380ms) ease-out 1;
+  --sunless-activity-evidence-peak: 0.82;
+}
+
+.core-activity-stream .cas-evidence-marker[data-evidence-cue="terminal"] {
+  animation: sunless-activity-evidence var(--core-motion-duration-normal, 420ms) ease-out 1;
+  --sunless-activity-evidence-peak: 0.72;
+}
+
+@keyframes sunless-activity-evidence {
+  0% {
+    opacity: 0;
+  }
+  38% {
+    opacity: var(--sunless-activity-evidence-peak, 0.8);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core-activity-stream .cas-evidence-marker[data-evidence-cue] {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.core-activity-stream .cas-connection {
+  margin-left: auto;
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+
+.core-activity-stream .cas-preview-note {
+  margin: 0.5rem 0 0;
+  opacity: 0.65;
+  font-size: 0.75rem;
+}
+
+.core-activity-stream .cas-filters {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 0.35rem 0.5rem;
+  margin: 0.5rem 0 0.35rem;
+}
+
+.core-activity-stream .cas-filters label {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  min-width: 0;
+  font-size: 0.6875rem;
+  color: var(--core-color-text-secondary, #a9c0b6);
+}
+
+.core-activity-stream .cas-filters select {
+  min-width: 0;
+  min-height: 34px;
+  padding: 0.25rem 0.35rem;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+@media (any-pointer: coarse) {
+  .core-activity-stream .cas-filters select { min-height: 44px; }
+}
+
+@media (max-width: 360px) {
+  .core-activity-stream .cas-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .core-activity-stream .cas-shadow-filter { grid-column: 1/-1; }
+}
+
+/* Keep the bounded reader anchored in the flexible Activity panel when a
+   batch arrives. Hidden controls stay out of focus order and accessibility. */
+.core-activity-stream .cas-updates {
+  display: flex;
+  --cas-update-height: 1.65rem;
+  min-block-size: var(--cas-update-height);
+}
+
+.core-activity-stream .cas-filters[hidden] ~ .cas-updates {
+  display: none;
+}
+
+.core-activity-stream .cas-show-latest {
+  box-sizing: border-box;
+  min-block-size: var(--cas-update-height);
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.6875rem;
+  padding: 0.2rem 0.45rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.core-activity-stream .cas-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 14rem;
+  overflow: auto;
+}
+
+.core-activity-stream .cas-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.core-activity-stream .cas-label {
+  grid-column: 1;
+  font-weight: 500;
+}
+
+.core-activity-stream .cas-meta {
+  grid-column: 1;
+  opacity: 0.65;
+  font-size: 0.6875rem;
+}
+
+.core-activity-stream .cas-trace {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font: inherit;
+  font-size: 0.6875rem;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+}
+
+.core-activity-stream .cas-empty {
+  padding: 0.5rem 0;
+  opacity: 0.6;
+  font-size: 0.75rem;
+}
+
+/* Scoped read-only route: show only recorded local-shadow history. */
+#activityPanel[data-activity-scope="shadow"] :is(#activityFeed,#allAssignments,.pulse-count,.activity-divider,.activity-heading) {
+  display: none;
+}
+.core-activity-stream .cas-scope-note {
+  margin: 0 0 .55rem;
+  color: var(--core-color-text-secondary, #bdcbe4);
+  font-size: .75rem;
+}

@@ -1,0 +1,82 @@
+/* A single detailed landscape, with fixed navigation anchors above its atmosphere. */
+#realmAtlas{position:absolute;inset:0 250px 0 0;overflow:hidden;opacity:0;transition:opacity .8s cubic-bezier(.16,1,.3,1);isolation:isolate}
+#realmAtlas.is-ready{opacity:1}#world.atlas-ready>svg{visibility:hidden;pointer-events:none}#world.atlas-ready:after{display:none}
+.atlas-plane{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.atlas-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.atlas-image{position:absolute;width:100%;height:100%;object-fit:contain;filter:saturate(.86) brightness(.85);user-select:none}
+.atlas-art:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#090f1700 70%,#090f1766),linear-gradient(90deg,#0a131a44,transparent 20%,transparent 80%,#0a131a44)}
+.atlas-air{position:absolute;inset:0;background:radial-gradient(ellipse at 22% 62%,#aacad614,transparent 25%),radial-gradient(ellipse at 76% 67%,#b0cfe311,transparent 22%);animation:atlas-atmosphere 18s ease-in-out infinite alternate;mix-blend-mode:screen;opacity:.5}
+.atlas-controls{position:absolute;inset:0}.atlas-workspace{position:absolute;transform:translate(-50%,-50%);background:none!important;border:0!important;box-shadow:none!important;padding:0;border-radius:36%;color:#e9e7dc;min-width:44px;min-height:44px;cursor:pointer;outline-offset:-3px}
+button.atlas-workspace:active:not(:disabled){transform:translate(-50%,-50%)}
+.atlas-workspace:before{content:'';position:absolute;left:15%;right:15%;bottom:12%;height:25%;border-radius:50%;background:var(--atlas-accent);filter:blur(30px);opacity:0;transition:opacity .4s;pointer-events:none}
+.atlas-workspace:hover:before,.atlas-workspace:focus-visible:before{opacity:.13}
+.atlas-label{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;min-width:190px;padding:9px 18px 7px;isolation:isolate;text-shadow:0 2px 9px #000,0 1px 2px #000;pointer-events:none}
+.atlas-label:before{content:'';position:absolute;inset:-10px -15px;z-index:-1;background:radial-gradient(ellipse,#071018d9 10%,#07101888 48%,transparent 73%);pointer-events:none}
+.atlas-kind{font:8px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:2.4px;color:#afc1bf;margin-bottom:5px}
+.atlas-label strong{font:normal clamp(15px,1.4vw,21px)/1.15 Georgia,serif;white-space:nowrap;letter-spacing:-.3px;color:#eee9dc}
+.atlas-cue{display:flex;align-items:center;gap:13px;font-size:9px;color:#b6c5c3;margin-top:6px;opacity:0;transition:opacity .2s}
+.atlas-cue kbd{font:9px -apple-system,sans-serif;border:1px solid #c1cabd40;border-radius:3px;padding:1px 4px;background:#17232c}
+.atlas-workspace:hover .atlas-cue,.atlas-workspace:focus-visible .atlas-cue{opacity:1}
+.atlas-activity{font-size:8px;letter-spacing:.3px;color:#b9d8b5;margin-top:5px}.atlas-activity:before{content:'';display:inline-block;background:#b9d8b5;width:3px;height:3px;border-radius:50%;margin:0 6px 2px 0}
+body.command-open #realmAtlas *,html.realm-paused #realmAtlas *{animation-play-state:paused!important}
+body:not([data-workspace=realm]) #realmAtlas *{animation-play-state:paused!important}
+@keyframes atlas-atmosphere{from{opacity:.25;transform:translate(-8px,0)}to{opacity:.8;transform:translate(8px,-4px)}}
+@media(min-width:1201px){#world.atlas-ready{background:#0b151e}.realm-title{top:112px}.realm-title h1{font-size:36px}#realmAtlas{inset:0 230px 0 0}}
+@media(min-width:701px) and (max-width:1200px){#realmAtlas{right:0}.atlas-label{min-width:150px;padding:5px 10px}.atlas-kind{font-size:7px;letter-spacing:1.6px}.atlas-cue{font-size:8px}}
+@media(max-width:700px){#world.atlas-ready{top:175px;bottom:350px;background:#0b151e}#realmAtlas{inset:0}.atlas-controls{display:none}.atlas-image{filter:saturate(.9) brightness(.94)}.atlas-art{mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent)}}
+@media(prefers-reduced-motion:reduce){#realmAtlas{transition:none}#realmAtlas *{animation:none!important;transition:none!important}}
+
+/* The same six destinations remain legible when the aerial landscape is compact. */
+@media(max-width:700px){
+  #workspaceRail button{width:44px;height:44px;padding:10px}
+  #viewNav button{font-size:11px}
+  #newGoal{font-size:11px;min-height:38px}
+  #compactWorkspaces{bottom:184px;gap:7px}
+  #compactWorkspaces button{height:53px;padding:9px 8px;gap:8px;border-radius:8px;border-color:#a9b9a330;background-image:linear-gradient(90deg,#09141cec,#0b171cc9 60%,#0c181c66),var(--workspace-art);background-size:cover;background-position:center;box-shadow:0 5px 14px #0003,inset 0 1px #ffffff09}
+  #compactWorkspaces button:hover,#compactWorkspaces button:focus-visible{border-color:#cabd94a6;outline-offset:2px}
+  #compactWorkspaces button>span:nth-child(2){font-size:11px;white-space:normal;line-height:1.15;letter-spacing:0}
+  #compactWorkspaces small{font-size:6px;letter-spacing:1px;color:#adbdb6;margin-top:4px}
+  #compactWorkspaces svg{width:17px;height:17px;color:#c3c8b7}
+}
+
+/* Visible signals describe recorded work; they never simulate task progress. */
+#realmAtlas{inset:0}
+.atlas-routes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.atlas-route{fill:none;stroke:var(--atlas-accent);stroke-width:.12;stroke-dasharray:.7 1.4;opacity:0;transition:opacity .5s;vector-effect:non-scaling-stroke;stroke-width:1.5px}
+.atlas-route[data-active=true]{opacity:.7;animation:atlas-dispatch 4s linear infinite;filter:drop-shadow(0 0 4px var(--atlas-accent))}
+.atlas-route[data-status=queued]{opacity:.24;stroke-dasharray:.2 1.2}
+.atlas-signal{position:absolute;left:50%;top:38%;width:68px;height:68px;transform:translate(-50%,-50%);pointer-events:none;color:var(--atlas-accent)}
+.atlas-beacon{position:absolute;inset:18px;border-radius:50%;background:currentColor;filter:blur(14px);opacity:0;transition:opacity .4s}
+.atlas-work-ring{position:absolute;inset:8px;border:1px solid currentColor;border-radius:50%;opacity:0;transform:rotateX(55deg);box-shadow:0 0 16px currentColor}
+.atlas-workspace[data-working=true] .atlas-beacon{opacity:.6;animation:atlas-beacon 3.2s ease-in-out infinite}
+.atlas-workspace[data-working=true] .atlas-work-ring{opacity:.65;animation:atlas-ring 3.2s ease-out infinite}
+.atlas-workspace[data-working=true]:before{opacity:.12}
+.atlas-workers{position:absolute;inset:0}
+.atlas-worker{position:absolute;left:50%;top:50%;width:8px;height:12px;margin:-6px -4px;transform:translate(calc((var(--worker-index) - 1.5) * 12px),14px);color:#bcc9bc;opacity:.55}
+.atlas-worker i{position:absolute;inset:0;background:currentColor;border:1px solid #e7f3df66;border-radius:50% 50% 35% 35%;box-shadow:0 0 5px currentColor}
+.atlas-worker i:before{content:'';position:absolute;left:2px;right:2px;top:-4px;height:5px;border-radius:50%;background:currentColor}
+.atlas-worker[data-status=working]{color:#d0e9bf;opacity:1;animation:atlas-shadow-work 5s ease-in-out infinite;animation-delay:var(--worker-delay)}
+.atlas-worker[data-status=blocked]{color:#ebc17c;opacity:1}.atlas-worker[data-status=queued]{opacity:.4}
+.atlas-status-glyph{position:absolute;right:-2px;top:4px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font:600 13px/1 -apple-system,sans-serif;color:#bad4b5;background:#0b1a22d9;border:1px solid currentColor;box-shadow:0 0 10px #0006}
+.atlas-status-glyph:empty{display:none}
+.atlas-workspace[data-status=blocked] .atlas-status-glyph,.atlas-workspace[data-status=blocked] .atlas-activity{color:#efc484}
+.atlas-workspace[data-status=failed] .atlas-status-glyph,.atlas-workspace[data-status=failed] .atlas-activity{color:#e59b8c}
+.atlas-workspace[data-status=unconfirmed] .atlas-status-glyph,.atlas-workspace[data-status=unconfirmed] .atlas-activity{color:#abb4c3}
+.atlas-workspace[data-status=queued] .atlas-status-glyph,.atlas-workspace[data-status=queued] .atlas-activity{color:#aaa996}
+.atlas-workspace[data-status=complete] .atlas-status-glyph{color:#b3cad3;opacity:.65}
+.atlas-workspace[data-status=cancelled] .atlas-status-glyph{color:#a3b0b5;opacity:.6}
+.atlas-activity:before{background:currentColor}
+.workspace-work-marker{position:absolute;right:3px;top:3px;width:15px;height:15px;display:grid;place-items:center;border-radius:50%;background:#17262d;color:#bdd8ab;border:1px solid currentColor;font:600 10px/1 -apple-system,sans-serif;pointer-events:none}
+[data-working=true]>.workspace-work-marker:empty{width:7px;height:7px;right:5px;top:5px;background:#bdd8ab;box-shadow:0 0 10px #bdd8ab77}
+[data-work-status=blocked]>.workspace-work-marker{color:#efc484}[data-work-status=failed]>.workspace-work-marker{color:#e59b8c}[data-work-status=unconfirmed]>.workspace-work-marker{color:#abb4c3}
+#compactWorkspaces button{position:relative}
+#compactWorkspaces button[data-working=true]{border-color:#bbd8a866;box-shadow:0 0 18px #bbd8a81c,inset 0 0 18px #bbd8a80d}
+#compactWorkspaces button>.workspace-work-marker{margin:0;font-size:9px}
+html.scene-background #realmAtlas *{animation-play-state:paused!important}
+@keyframes atlas-dispatch{to{stroke-dashoffset:-8.4}}
+@keyframes atlas-beacon{0%,100%{opacity:.35}50%{opacity:.72}}
+@keyframes atlas-ring{0%{transform:rotateX(55deg) scale(.8);opacity:.7}100%{transform:rotateX(55deg) scale(1.65);opacity:0}}
+@keyframes atlas-shadow-work{0%,100%{transform:translate(calc((var(--worker-index) - 1.5) * 12px),12px)}30%{transform:translate(calc((var(--worker-index) - 1.5) * 12px + 7px),-5px)}65%{transform:translate(calc((var(--worker-index) - 1.5) * 12px - 5px),2px)}}
+@media(min-width:1700px){.atlas-signal{scale:1.18}}
+@media(max-width:700px){.atlas-signal{width:48px;height:48px}.atlas-workspace .atlas-activity{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.atlas-workspace[data-working=true] .atlas-beacon{opacity:.5}.atlas-workspace[data-working=true] .atlas-work-ring{opacity:.6}.atlas-worker[data-status=working]{transform:translate(calc((var(--worker-index) - 1.5) * 12px),12px)}}

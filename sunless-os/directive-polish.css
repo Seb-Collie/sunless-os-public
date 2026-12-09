@@ -1,0 +1,142 @@
+/* The Spire's existing directive form. All copy, choices and state remain live. */
+#panel:has(#delegationForm){
+  --directive-line:#c4c6ac24;--directive-accent:#d8c7a2;
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:start;
+  width:420px;padding:29px 27px 25px;border:1px solid #c4bd9d38;border-radius:14px;
+  background:linear-gradient(155deg,#202c31fa,#101c24fc 48%);
+  box-shadow:0 29px 80px #0009,0 7px 20px #0005,inset 0 1px #ece1bd0d;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#84908355 transparent;scrollbar-gutter:stable;
+  scroll-padding-block:18px;
+}
+#panel:has(#delegationForm):before{left:0;right:0;background:linear-gradient(90deg,transparent,#c6b68766,transparent)}
+#panel:has(#delegationForm) #panelContent{grid-area:1/1;min-width:0}
+#panel:has(#delegationForm) .close{
+  grid-area:1/1;position:sticky;justify-self:end;align-self:start;top:10px;right:auto;
+  margin:-17px -15px -13px 0;width:44px;height:44px;padding:0;display:grid;place-items:center;
+  border:1px solid #c7cbb119;border-radius:50%;background:#102028ed;color:#c8d1c6;
+  box-shadow:0 5px 15px #0004;backdrop-filter:blur(12px);font-size:24px;line-height:1;z-index:5;
+}
+#panel:has(#delegationForm) .close:hover{background:#2a393c;border-color:#c7cbb14a;color:#eee9d8}
+#panel:has(#delegationForm) #panelContent>.eyebrow{display:block;margin:0 43px 0 0;font:8px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:2.1px;color:#adac93}
+#panel:has(#delegationForm) h2{font:400 31px/1.16 Georgia,serif;letter-spacing:-.7px;color:#ece6d5;margin:13px 35px 17px 0;text-wrap:pretty}
+#panel:has(#delegationForm) #runtimeStatus{font:11px/1.65 -apple-system,BlinkMacSystemFont,sans-serif;color:#adbeaf;min-height:0;margin:0 0 21px;padding:10px 12px;border:1px solid #bdc7aa22;border-radius:7px;background:#b1c0a405;overflow-wrap:anywhere}
+#panel:has(#delegationForm) #runtimeStatus:empty{display:none}
+#panel:has(#delegationForm) #runtimeStatus[data-status=ready]{border-color:#bcc7a62b;color:#bfcbb3}
+#panel:has(#delegationForm) #runtimeStatus[data-status=error]{border-color:#d2a47d55;background:#b97f4308;color:#deb895}
+#delegationForm{min-width:0}
+#delegationForm>label{margin:0 0 9px;color:#ced5c7;font-size:12px;line-height:1.6;letter-spacing:.1px}
+#panel #delegationForm #missionGoal{
+  display:block;width:100%;min-width:0;min-height:118px;max-height:330px;resize:vertical;
+  padding:13px 14px;border:1px solid #b0bca02f;border-radius:8px;background:#08161db8;
+  box-shadow:inset 0 2px 7px #0003;color:#e2e5d7;font:14px/1.8 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.05px;
+}
+#panel #delegationForm #missionGoal::placeholder{color:#7c9694;opacity:1}
+#panel #delegationForm #missionGoal:focus{border-color:#d0c19a80;box-shadow:0 0 0 3px #cabc920d,inset 0 2px 7px #0002;outline:2px solid #cfc19a;outline-offset:3px}
+#delegationForm fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:22px 0 0;padding:0;border:0;border-radius:0;background:none;min-width:0}
+#delegationForm legend{padding:0;margin:0 0 11px;font:10px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.7px;color:#acbcae}
+#delegationForm .workspace-check{
+  display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;margin:0;padding:10px 11px;
+  border:1px solid #b6c4a820;border-radius:7px;background:#0d1c2366;box-shadow:inset 0 1px #ffffff03;
+  color:#a1b6aa;font-size:11px;line-height:1.5;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s;
+}
+#delegationForm .workspace-check:last-child{grid-column:1/-1}
+#delegationForm .workspace-check:has(input:checked){border-color:#c6b78e53;background:#c8be9c0b;color:#dddcca}
+#delegationForm .workspace-check:hover{border-color:#c4bf985c;background:#c8be9c12;color:#ece6d2}
+#delegationForm .workspace-check input{appearance:auto;-webkit-appearance:checkbox;flex:0 0 16px;width:16px;height:16px;min-width:16px;margin:0;padding:0;accent-color:#cbbd9a;box-shadow:none;cursor:pointer}
+#delegationForm .workspace-check:has(input:focus-visible){outline:2px solid var(--directive-accent);outline-offset:3px}
+#delegationForm .workspace-check input:focus-visible{outline:none;box-shadow:none}
+#delegationForm>.panel-note{margin:15px 0 0;max-width:48ch;color:#8fa6a0;font-size:10px;line-height:1.8;text-wrap:pretty}
+#panel #delegationForm>button[type=submit]{
+  min-height:46px;display:block;width:100%;margin:21px 0 0;padding:12px 15px;
+  background:#d6c6a5;border:1px solid #e1d0ac;border-radius:8px;color:#17252a;
+  box-shadow:0 4px 13px #0003,inset 0 1px #fff3;font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.2px;
+}
+#panel #delegationForm>button[type=submit]:hover:not(:disabled){background:#e4d6b7;border-color:#efdfbc;box-shadow:0 5px 18px #0004,inset 0 1px #fff4}
+#panel #delegationForm>button[type=submit]:disabled{opacity:.58;cursor:wait}
+#delegationForm #delegateStatus{min-height:0;margin:11px 0 0;color:#d4c4a3;font-size:11px;line-height:1.75;overflow-wrap:anywhere}
+#delegationForm #delegateStatus:empty{display:none}
+#panel:has(#delegationForm) #recentGoals{margin:21px 0 0;padding:0;border-top:1px solid var(--directive-line);color:#aab9ac;font-size:11px;line-height:1.65}
+#panel:has(#delegationForm) #recentGoals>summary{min-height:44px;padding:14px 0 10px;cursor:pointer;color:#b9c5b7;font-size:11px;line-height:1.5}
+#panel:has(#delegationForm) #recentGoals>summary::marker{font-size:9px;color:#889e93}
+#panel:has(#delegationForm) #recentGoals[open]>summary{color:#d7dccb;padding-bottom:14px}
+#panel:has(#delegationForm) #requestList{display:grid;gap:7px}
+#panel:has(#delegationForm) #requestList>.dispatch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;min-height:44px;width:100%;margin:0;padding:12px;border:1px solid #adbea221;border-radius:7px;background:#0c1a2166;box-shadow:inset 0 1px #ffffff03;color:#bdcdbd;font-size:11px;line-height:1.7;text-align:left}
+#panel:has(#delegationForm) #requestList>.dispatch>span{min-width:0;overflow-wrap:anywhere}
+#panel:has(#delegationForm) #requestList>.dispatch>small{margin:0;max-width:90px;color:#94a99c;font-size:9px;line-height:1.6;text-align:right;overflow-wrap:anywhere}
+#panel:has(#delegationForm) #requestList>.dispatch:hover{border-color:#c7ba9455;background:#b7c4a80b}
+#panel:has(#delegationForm) #requestList>.muted{padding:4px 0 11px;margin:0;color:#879e99;font-size:11px;line-height:1.7}
+#panel:has(#delegationForm) button:focus-visible,#panel:has(#delegationForm) summary:focus-visible{outline:2px solid var(--directive-accent);outline-offset:3px}
+@media(max-width:1100px) and (min-width:701px){
+  #panel:has(#delegationForm){width:390px;padding:27px 24px 23px}
+  #panel:has(#delegationForm) .close{margin:-15px -12px -13px 0}
+  #panel:has(#delegationForm) h2{font-size:29px}
+}
+@media(max-width:700px){
+  #panel:has(#delegationForm){left:70px;right:12px;top:112px;bottom:68px;width:auto;max-height:none;padding:26px 18px 21px;border-radius:12px;scroll-padding-block:15px}
+  #panel:has(#delegationForm) .close{top:9px;margin:-17px -9px -13px 0;width:44px;height:44px}
+  #panel:has(#delegationForm) #panelContent>.eyebrow{font-size:7px;letter-spacing:1.6px}
+  #panel:has(#delegationForm) h2{font-size:28px;line-height:1.15;letter-spacing:-.6px;margin:13px 48px 16px 0}
+  #panel:has(#delegationForm) #runtimeStatus{font-size:10px;line-height:1.75;padding:9px 11px;margin-bottom:19px}
+  #delegationForm>label{font-size:11px;margin-bottom:9px;line-height:1.7}
+  #panel #delegationForm #missionGoal{min-height:118px;max-height:42vh;padding:11px 12px;font-size:16px;line-height:1.65;letter-spacing:0}
+  #delegationForm fieldset{margin-top:21px;gap:6px}
+  #delegationForm legend{font-size:10px;margin-bottom:10px}
+  #delegationForm .workspace-check{min-height:46px;padding:10px 9px;gap:8px;font-size:10px;line-height:1.5}
+  #delegationForm .workspace-check input{flex-basis:15px;width:15px;height:15px;min-width:15px}
+  #delegationForm>.panel-note{font-size:10px;line-height:1.8;margin-top:14px}
+  #panel #delegationForm>button[type=submit]{margin-top:18px;min-height:46px;font-size:11px;padding:12px}
+  #delegationForm #delegateStatus{font-size:10px;line-height:1.8}
+  #panel:has(#delegationForm) #recentGoals{margin-top:19px}
+  #panel:has(#delegationForm) #recentGoals>summary{font-size:10px;min-height:44px}
+  #panel:has(#delegationForm) #requestList>.dispatch{grid-template-columns:minmax(0,1fr);gap:6px;padding:11px;font-size:10px;min-height:44px}
+  #panel:has(#delegationForm) #requestList>.dispatch>small{text-align:left;max-width:none;font-size:9px}
+}
+@media(max-width:360px){
+  #panel:has(#delegationForm){padding:25px 14px 19px}
+  #panel:has(#delegationForm) .close{margin:-16px -6px -13px 0}
+  #panel:has(#delegationForm) h2{font-size:25px;margin-right:48px}
+  #delegationForm .workspace-check{padding:9px 7px;gap:7px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){#panel:has(#delegationForm),#panel:has(#delegationForm) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* The preview is a local read-only account of the current draft's choice. */
+#delegationForm .spire-delegation-preview {
+  margin: .7rem 0 0;
+  border: 1px solid var(--directive-line);
+  border-radius: 8px;
+  background: #101e2966;
+}
+#delegationForm .spire-delegation-preview > summary {
+  min-height: 44px;
+  padding: .65rem .7rem;
+  color: #d6ded3;
+  font-size: .78rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+#delegationForm .spire-preview-provider {
+  display: inline-block;
+  margin-inline-start: .3rem;
+  color: #9fb5cf;
+  font-size: .7rem;
+}
+#delegationForm .spire-preview-content { padding: 0 .7rem .7rem; }
+#delegationForm .spire-preview-content p {
+  margin: 0 0 .5rem;
+  color: #c0cec6;
+  font-size: .75rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#delegationForm .spire-preview-content .spire-preview-note { color: #96aead; }
+#delegationForm #spireChooseCodex {
+  min-height: 44px;
+  margin: .15rem 0 0;
+  padding: .4rem .65rem;
+  border: 1px solid #a8c7ff52;
+  border-radius: 7px;
+  background: #18283a;
+  color: #e0edfa;
+  font-size: .75rem;
+}
+#delegationForm #spireChooseCodex[hidden] { display: none; }

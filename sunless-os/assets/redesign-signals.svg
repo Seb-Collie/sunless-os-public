@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Optional static sprite. Reference #sunless-signal-STATUS from a host SVG.
+       Each host supplies its accessible name or adjacent visible status text;
+       decorative hosts should use aria-hidden="true" and focusable="false".
+       Recommended display size: 20–24 CSS px; validate smaller sizes in context.
+       Geometry carries meaning without color or motion. CSS may animate the host.
+       Complete describes the supplied record only: a hook completion means
+       “Turn ended”, never independently verified objective success.
+       Unconfirmed means the reported working state is no longer confirmed.
+  -->
+  <symbol id="sunless-signal-queued" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 3h13a1 1 0 0 1 1 1v11M4 6h13a1 1 0 0 1 1 1v11"/>
+      <rect x="3" y="9" width="12" height="12" rx="2"/>
+      <path d="M7 13h4M7 17h4"/>
+    </g>
+  </symbol>
+  <symbol id="sunless-signal-working" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m8 8 5-5 8 8-5 5-3-3-7 8-3-3 8-7Z"/>
+      <path d="M3 5h2M5 2v2"/>
+    </g>
+  </symbol>
+  <symbol id="sunless-signal-blocked" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 21V10a8 8 0 0 1 16 0v11M4 10h16M8 11v9M16 11v9M4 16h16M12 11v9M3 21h18"/>
+    </g>
+  </symbol>
+  <symbol id="sunless-signal-failed" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3 10 18H2Z"/>
+      <path d="m9.5 11 5 6m0-6-5 6"/>
+    </g>
+  </symbol>
+  <symbol id="sunless-signal-complete" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 2 9 5v10l-9 5-9-5V7Z"/>
+      <path d="m7 12 3.5 3.5L17 9"/>
+    </g>
+  </symbol>
+  <symbol id="sunless-signal-cancelled" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M5.6 18.4 18.4 5.6"/>
+    </g>
+  </symbol>
+  <symbol id="sunless-signal-unconfirmed" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m8 6 4-4 4 4m2 2 4 4-4 4m-2 2-4 4-4-4m-2-2-4-4 4-4"/>
+      <path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2"/>
+    </g>
+    <circle cx="12" cy="16" r="1" fill="currentColor"/>
+  </symbol>
+</svg>

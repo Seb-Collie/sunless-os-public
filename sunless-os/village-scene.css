@@ -1,0 +1,83 @@
+/* The village is one persistent ground plane. Elevation changes artwork only;
+   controls and labels remain in screen space, independent of animated figures. */
+body.village{--village-contact:0 2px 2px #06141c66;--village-shadow:4px 8px 4px #07192355;--village-height:4px}
+.village #world,.village #interior,.village #compactWorkspaces{display:none!important}
+.village #villageScene{position:absolute;inset:139px 22px 178px 94px;isolation:isolate;overflow:visible;z-index:1}
+.village.command-open #villageScene{visibility:hidden;pointer-events:none}
+.village-stage{position:absolute;inset:0 0 76px;overflow:visible}
+.village-world{position:absolute;transform-origin:0 0;pointer-events:none;contain:layout style}
+.village-ground{display:block;width:100%;height:100%;border-radius:28px;box-shadow:0 18px 36px #07172044;user-select:none;-webkit-user-drag:none}
+.village-cutaway{position:absolute;pointer-events:none;filter:drop-shadow(4px 7px 2px #0b18294d);transform-origin:center;animation:village-reveal .34s cubic-bezier(.2,.8,.2,1) both}
+.village-cutaway[hidden]{display:none}
+.village-cutaway svg{width:100%;height:100%;display:block;overflow:visible}
+.village-plan-floor{fill:#314c58;stroke:#f2dfb1;stroke-width:5;paint-order:stroke}
+.village-plan-wall{fill:none;stroke:#b6c6ae;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.village-plan-object{fill:var(--district-accent);stroke:#243c47;stroke-width:3;filter:drop-shadow(2px 4px 0 #152d3c66)}
+.village-plan-line{fill:none;stroke:#e9e5c2;stroke-width:2;opacity:.7}
+.village-plots{position:absolute;inset:0;pointer-events:none}
+.village-plots[data-layout=compact]{inset:auto;left:8px;right:8px;bottom:8px;top:auto;height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(44px,auto));gap:6px;align-content:end;pointer-events:none;z-index:6}
+.village-plots[data-layout=compact] button.village-district{position:relative;left:auto!important;top:auto!important;transform:none!important;width:auto;min-width:0;max-width:none}
+/* Grid reading order [1,0,2,4,5,3] without reparenting district buttons on resize. */
+.village-plots[data-layout=compact] button.village-district[data-district="1"]{order:0}
+.village-plots[data-layout=compact] button.village-district[data-district="0"]{order:1}
+.village-plots[data-layout=compact] button.village-district[data-district="2"]{order:2}
+.village-plots[data-layout=compact] button.village-district[data-district="4"]{order:3}
+.village-plots[data-layout=compact] button.village-district[data-district="5"]{order:4}
+.village-plots[data-layout=compact] button.village-district[data-district="3"]{order:5}
+.village-plots[data-layout=compact] button.village-district:active{transform:none!important}
+.village button.village-district{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:44px;width:158px;padding:8px 11px;border:1px solid #a6b9b066;border-bottom:3px solid #102a3f;border-radius:12px;background:#20394ff5;box-shadow:0 4px 9px #091d3d33;z-index:5;text-align:left;transition:background .16s,border-color .16s}
+.village button.village-district:active{transform:translate(-50%,-50%);translate:none}
+.village .village-district:hover,.village .village-district[aria-expanded=true]{background:#314e5e;border-color:var(--district-accent);border-bottom-color:#132d3e}
+.village-district .village-label-copy{min-width:0;flex:1}.village-district strong{display:block;font:650 12px/1.25 'Avenir Next',sans-serif;letter-spacing:-.1px;color:#f3f2df}
+.village-district small{display:block;font:10px/1.3 'Avenir Next',sans-serif;color:#b6ccce;margin-top:3px}
+.village-district .atlas-status-glyph{position:relative;inset:auto;flex-shrink:0;width:19px;height:19px;font-size:13px;display:grid;place-items:center;color:var(--district-accent)}
+.village-district .village-expand{font-size:16px;line-height:1;color:#b6ccce}.village-district[aria-expanded=true] .village-expand{color:#f2dc9d}
+.village-actors{position:absolute;inset:0;pointer-events:none}
+.village button.village-actor,.village button.village-helper{position:absolute;display:block;pointer-events:auto;width:48px;height:48px;min-width:44px;min-height:44px;transform:translate(-50%,-50%);translate:none;border:0;background:none;padding:0;border-radius:50%;box-shadow:none;z-index:3}
+.village button.village-actor:active,.village button.village-helper:active{transform:translate(-50%,-50%);translate:none}
+.village button.village-actor:hover,.village button.village-helper:hover{background:#fff2;box-shadow:0 0 0 2px #e8d59e99}
+.village-figure{display:block;position:absolute;inset:0;transform:translateY(calc(var(--actor-z,0px) * -1));filter:drop-shadow(2px 4px 2px #05142366)}
+.village-figure svg{width:100%;height:100%;overflow:visible}
+.village-actor .film-work-signal,.village-helper .film-helper-state{position:absolute;right:-2px;top:-4px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#1e374d;color:#ead8a8;box-shadow:0 2px 0 #102439;z-index:2}
+.village-actor[data-status=idle] .film-work-signal{display:none}
+.village button.village-helper{width:32px;height:32px;z-index:2}.village-helper .village-figure{inset:6px}.village-helper .film-helper-state{width:13px;height:13px;font-size:9px;right:1px;top:0}
+.village-actor-name{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:9px;line-height:1.3;color:#fff5d9;white-space:nowrap;background:#20394feb;border:1px solid #87a3a844;border-radius:5px;padding:2px 5px;pointer-events:none;display:none}
+.village-actor:hover .village-actor-name,.village-actor:focus-visible .village-actor-name{display:block}
+.village-station-marker{position:absolute;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#f2d69d;border:2px solid #fff0cd;color:#20384b;font:700 11px 'Avenir Next',sans-serif;box-shadow:0 3px 0 #25354155;transform:translate(-50%,-50%);pointer-events:none;z-index:4}
+.village-station-marker[hidden]{display:none}
+.village #villageStations{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(640px,100%);display:flex;gap:8px;min-height:58px;align-items:stretch}
+.village #villageStations[hidden]{display:none}
+.village #villageStations button{flex:1;min-width:0;min-height:54px;border-radius:12px;padding:8px 12px;background:#233d53;box-shadow:0 4px 0 #0a2135;color:#edf1df;text-align:left;display:flex;align-items:center;gap:10px;border:1px solid #7e9f9e66}
+.village #villageStations button:hover{background:#34566a;border-color:#e4d19f}
+.village #villageStations b{flex-shrink:0;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#e6cc92;color:#283c4c;font-size:11px;box-shadow:0 2px 0 #0d293a55}
+.village #villageStations strong{font:600 12px/1.3 'Avenir Next',sans-serif;display:block}
+.village #villageStations small{display:block;font-size:10px;line-height:1.4;color:#aec5cf;margin-top:3px}
+.village .realm-title{top:98px;left:98px;max-width:none}.village .realm-title h1{font-size:24px}.village .realm-title h1:after{content:'A shared world for your work';font-size:11px;letter-spacing:0;color:#a6becb;font-weight:400;margin-left:18px}
+.village:not([data-workspace=realm]) #workspaceBar{top:90px;left:98px;right:24px;max-width:none;height:44px;display:flex;flex-direction:row;align-items:center;gap:16px;z-index:2}
+.village #workspaceBar[hidden]{display:none!important}.village #workspaceBar>div{padding:0;border:0}.village #workspaceTag,.village .workspace-purpose{display:none!important}
+.village:not([data-workspace=realm]) #workspaceBar h1{font-size:22px;line-height:1.2;letter-spacing:-.5px;margin:0}.village #workspaceBar #backRealm{min-height:36px;font-size:11px}.village #workspaceDetails{min-height:36px;margin-left:auto;font-size:11px!important}
+/* Selecting a district never reflows the global shadow dock into a side rail. */
+.village:not([data-workspace=realm]) #shadowDock{left:100px;right:24px;top:auto;bottom:74px;width:auto;max-width:1020px}
+.village:not([data-workspace=realm]) .shadow-roster{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.village:not([data-workspace=realm]) .dock-heading{display:flex;margin-bottom:8px}
+.village:not([data-workspace=realm]) .shadow-card{width:auto;height:76px;padding:6px 9px;display:flex;flex-direction:row;gap:5px}
+.village:not([data-workspace=realm]) .dock-portrait{width:52px;height:58px;flex-shrink:0;position:relative;inset:auto}
+.village:not([data-workspace=realm]) .dock-copy{display:block}
+.village .scene-empty-hint{position:absolute;left:0;right:0;bottom:11px;text-align:center;font-size:11px;color:#b6cbd0;pointer-events:none;margin:0}
+.village .scene-empty-hint[hidden]{display:none}
+@keyframes village-reveal{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:1200px){.village #villageScene{inset:143px 18px 174px 91px}.village button.village-district{width:137px;padding:7px 9px}.village-district strong{font-size:11px}.village-district small{font-size:9px}.village:not([data-workspace=realm]) .shadow-card{padding:4px;height:68px}.village:not([data-workspace=realm]) .dock-portrait{width:42px;height:50px}.village:not([data-workspace=realm]) .dock-copy small{display:none}}
+@media(max-width:1000px){.village #villageScene{bottom:166px}.village:not([data-workspace=realm]) .shadow-card{flex-direction:column;justify-content:center;height:68px;gap:0}.village:not([data-workspace=realm]) .dock-portrait{width:38px;height:40px}.village:not([data-workspace=realm]) .dock-copy strong{font-size:10px}.village:not([data-workspace=realm]) .dock-heading{margin-bottom:8px}}
+@media(max-width:700px){
+ .village #villageScene{inset:192px 12px 171px 70px}.village-stage{bottom:87px;display:block}.village .village-ground{border-radius:18px}
+ .village .realm-title{top:135px;left:74px;right:14px}.village .realm-title h1{font-size:23px}.village .realm-title h1:after{display:block;margin:6px 0 0;font-size:10px}
+ .village button.village-district{width:89px;min-height:44px;padding:6px;gap:3px;border-radius:9px;border-bottom-width:2px}.village-district strong{font-size:10px;line-height:1.25}.village-district small,.village-expand{display:none}.village-district .atlas-status-glyph{width:12px;height:15px;font-size:10px}
+ .village button.village-actor{width:34px;height:34px;pointer-events:none}.village .village-figure{inset:7px}.village-actor-name,.village-actor .film-work-signal,.village-helper{display:none!important}
+ .village #villageStations{gap:5px;min-height:74px}.village #villageStations button{padding:7px 5px;flex-direction:column;justify-content:center;gap:5px;text-align:center;border-radius:9px;min-height:74px}.village #villageStations strong{font-size:10px}.village #villageStations small{display:none}.village #villageStations b{width:20px;height:20px;font-size:9px;border-radius:6px}
+ .village .village-station-marker{width:19px;height:19px;font-size:9px;border-width:1px}
+ .village:not([data-workspace=realm]) #workspaceBar{left:74px;right:14px;top:128px;display:grid;grid-template-columns:1fr auto;height:56px;gap:6px}.village #workspaceBar #backRealm{grid-column:1;grid-row:1;justify-self:start;min-height:30px;padding:4px 7px;font-size:10px}.village #workspaceDetails{grid-column:2;grid-row:1;min-height:30px;padding:4px 7px;font-size:10px!important}.village #workspaceBar>div{grid-column:1/-1;grid-row:2}.village:not([data-workspace=realm]) #workspaceBar h1{font-size:21px;line-height:1.2}
+ .village:not([data-workspace=realm]) #shadowDock{left:72px;right:14px;bottom:71px;max-width:none}.village:not([data-workspace=realm]) .shadow-roster{display:flex;gap:6px}.village:not([data-workspace=realm]) .shadow-card{flex:0 0 62px;width:62px;height:76px;padding:3px 3px 7px;display:flex;flex-direction:column}.village:not([data-workspace=realm]) .dock-portrait{width:50px;height:46px;align-self:center}.village:not([data-workspace=realm]) .dock-copy{display:block}.village .scene-empty-hint{font-size:10px;bottom:22px;line-height:1.5}
+}
+@media(max-height:680px){.village #villageScene{bottom:125px}.village #shadowDock,.village:not([data-workspace=realm]) #shadowDock{bottom:67px}.village .dock-heading{display:none!important}.village .shadow-card,.village:not([data-workspace=realm]) .shadow-card{height:46px!important;flex-direction:row;padding:2px 5px}.village .dock-portrait,.village:not([data-workspace=realm]) .dock-portrait{height:38px;width:38px}.village .dock-copy{display:none!important}}
+@media(max-width:700px) and (max-height:680px){.village #villageScene{top:187px;bottom:121px}.village-stage{bottom:77px}.village #villageStations{min-height:64px}.village #villageStations button{min-height:64px}.village .scene-empty-hint{bottom:13px}}
+@media(prefers-reduced-motion:reduce){.village-cutaway{animation:none}.village-scene *,#villageScene *{animation-duration:0s!important;transition-duration:0s!important}}

@@ -1,0 +1,24 @@
+const assert=(value,message)=>{if(!value)throw new Error(message);};
+const until=async(predicate,message)=>{const end=Date.now()+6000;while(Date.now()<end){if(predicate())return;await new Promise(r=>setTimeout(r,40));}throw new Error(message);};
+await until(()=>window.SunlessBridge.health?.ledgerStatus==='ready','Seed state not connected');
+const scope=SunlessBridge.health.spireScope;
+const submit=goal=>window.SunlessBridge.send({action:'submitGoal',id:(() => {
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+  const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+ })(),spireScope:scope,goal,hubs:[4]});
+window.SunlessCommand.open('task','health-fixture');
+submit('health-ready');
+await until(()=>window.SunlessBridge.health.ledgerStatus==='error','Corrupt ledger not detected');
+assert(window.SunlessBridge.lastState.tasks.some(t=>t.id==='health-fixture'),'Corrupt ledger erased display');
+assert(document.querySelector('#workDetail').textContent.includes('Connection unavailable'),'Detail did not show health failure');
+await until(()=>window.SunlessBridge.health.ledgerStatus==='ready','Restored ledger did not reconnect');
+submit('health-restored');
+await until(()=>window.SunlessBridge.health.ledgerStatus==='error','Missing known ledger not detected');
+assert(window.SunlessBridge.lastState.tasks.some(t=>t.id==='health-fixture'),'Missing ledger erased cached work');
+let response;
+window.addEventListener('sunless:request-result',e=>{response=e.detail;});
+submit('must-not-recreate-ledger');
+await until(()=>response?.type==='error','Native permitted write after ledger disappearance');
+return {ok:true,checks:['native corrupt ledger detection','preserved last good state','native recovery','missing ledger blocks writes']};

@@ -1,0 +1,338 @@
+/* The existing Command surface, refined. No additional destinations or state. */
+#commandCenter{
+  --command-ink:#e4e6dc;--command-muted:#95aaa7;--command-line:#bbc8b21b;
+  background:linear-gradient(180deg,#111e26 0,#0c171f 220px);padding:34px 40px 44px;
+  scrollbar-width:thin;scrollbar-color:#62766e55 transparent;
+}
+#commandCenter .command-heading,#commandCenter .command-tools,#commandCenter #workFilters,#commandCenter #commandNotice,#commandCenter .command-columns{max-width:1320px}
+#commandCenter .command-heading{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;margin-bottom:24px}
+#commandCenter .command-heading h1{font:400 37px/1.1 Georgia,serif;letter-spacing:-1px;color:#ece7d7;margin:0;min-width:0}
+#commandCenter .command-heading button{min-height:42px;padding:10px 15px;font-size:11px;white-space:nowrap}
+#commandCenter #quickFindButton{grid-column:2;grid-row:1;margin:0;background:#ffffff03;border-color:#b3c1ab2c;color:#bac8be;box-shadow:inset 0 1px #ffffff05}
+#commandCenter #commandNew{grid-column:3;grid-row:1;margin:0;background:#d6c8aa;border-color:#e2d3b0;color:#14232b;box-shadow:0 3px 10px #0003,inset 0 1px #fff3;font-weight:600}
+#commandCenter #commandNew:hover{background:#e6d8b9;border-color:#efe0bf}
+#commandCenter #connectionDetails{max-width:1320px;margin:0 0 23px;padding:0;border:1px solid var(--command-line);border-radius:8px;background:#0b171d66;box-shadow:inset 0 1px #ffffff03}
+#commandCenter #connectionDetails summary{padding:12px 15px;color:#aebeb4;font-size:11px;line-height:1.5;min-height:42px}
+#commandCenter #connectionDetails summary::marker{color:#718c89;font-size:10px}
+#commandCenter #connectionDetails[open] summary{color:#d7ddce;border-bottom:1px solid var(--command-line)}
+#commandCenter #connectionBody{max-width:850px;padding:4px 16px 14px;font-size:12px;color:#aebdb5}
+#commandCenter .command-tools{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:end;gap:16px}
+#commandCenter .command-tools label{min-width:0;margin:0;gap:8px;font-size:10px;letter-spacing:.6px;color:#a7b7af}
+#commandCenter .command-tools input,#commandCenter .command-tools select{min-height:44px;min-width:0;background:#09151c99;border-color:#a8bba227;color:#e0e3d7;border-radius:8px;padding:11px 13px;font-size:13px;line-height:1.5;box-shadow:inset 0 2px 5px #0002;letter-spacing:0}
+#commandCenter .command-tools input::placeholder{color:#718c8e;opacity:1}
+#commandCenter .command-tools input:focus,#commandCenter .command-tools select:focus{border-color:#b4b19380;box-shadow:0 0 0 3px #b4b1930c}
+#commandCenter #workFilters{display:flex;flex-wrap:wrap;gap:5px;margin:19px 0 0;padding:0 0 17px;border-bottom:1px solid var(--command-line)}
+#commandCenter #workFilters button{min-height:36px;padding:8px 11px;font-size:11px;line-height:1.5;border-radius:6px;border-color:transparent;background:transparent;color:#99aea9;box-shadow:none}
+#commandCenter #workFilters button:hover{color:#d7dfd0;background:#a9bca809;border-color:#a9bca815}
+#commandCenter #workFilters button[aria-pressed=true]{background:#d2c6a412;border-color:#c7ba9560;color:#e3d8bd;box-shadow:inset 0 1px #eee6cd05}
+#commandCenter #workFilters span{margin-left:8px;font:10px/1 ui-monospace,SFMono-Regular,monospace;color:#8da39e;opacity:1}
+#commandCenter #workFilters button[aria-pressed=true] span{color:#c6bd9e}
+#commandCenter #commandNotice{min-height:0;margin:13px 0;font-size:12px;line-height:1.6;color:#d1c3a3}
+#commandCenter #commandNotice:empty{margin:0;height:19px}
+#commandCenter .command-columns{grid-template-columns:minmax(280px,.82fr) minmax(0,1.38fr);gap:24px;align-items:start}
+#commandCenter .command-columns>section{min-width:0}
+#commandCenter #workCount{font:10px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.7px;color:#8aa19e;margin:0 0 12px;padding-left:2px}
+#commandCenter #workList{border:1px solid #acbba71a;border-radius:10px;padding:4px;background:#0a161d66;box-shadow:inset 0 1px #ffffff04}
+#commandCenter .work-row{position:relative;margin:0;padding:15px 14px 14px 16px;min-height:95px;border:1px solid transparent;border-bottom-color:#aab99f12;border-radius:6px;background:transparent;box-shadow:none;contain-intrinsic-size:auto 104px;transition:background-color .18s ease,border-color .18s ease}
+#commandCenter .work-row:last-child{border-bottom-color:transparent}
+#commandCenter .work-row:before{content:'';position:absolute;left:-1px;top:16px;bottom:16px;width:2px;background:#d6c6a1;border-radius:2px;opacity:0;transition:opacity .18s ease}
+#commandCenter .work-row:hover{background:#bbc8b207;border-color:#bbc8b21b}
+#commandCenter .work-row[aria-pressed=true]{background:#a7bca512;border-color:#c9bd944b;box-shadow:inset 0 1px #ffffff04}
+#commandCenter .work-row[aria-pressed=true]:before{opacity:1}
+#commandCenter .work-row-top{gap:10px;align-items:center;font-size:10px;line-height:1.5;color:#c0cdbf}
+#commandCenter .work-row-top>span:first-child{min-width:0;overflow-wrap:anywhere}
+#commandCenter .work-row strong{margin:7px 0 8px;font-size:13px;line-height:1.65;font-weight:500;color:#dfe4d8;letter-spacing:.05px}
+#commandCenter .work-row small{font-size:10px;line-height:1.5;color:#819c98;font-variant-numeric:tabular-nums}
+#commandCenter .work-row .work-status{flex-shrink:0;max-width:50%;font-size:9px;line-height:1.4;text-align:right;color:#a5b9ae}
+#commandCenter .work-status[data-category=attention]{color:#e1b394}
+#commandCenter .work-status[data-category=finished]{color:#a3b5ce}
+#commandCenter .work-status[data-category=queued]{color:#c8bb94}
+#commandCenter #workDetail{min-width:0;min-height:300px;padding:27px 30px 30px;border:1px solid #b7c2a72b;border-radius:11px;background:#14232be0;box-shadow:0 13px 35px #0002,0 3px 8px #0002,inset 0 1px #f0ecd009;scroll-margin-block:22px}
+#commandCenter #workDetail>.eyebrow{font:9px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:2px;color:#b8b39a}
+#commandCenter #workDetail h2{max-width:35ch;font:400 29px/1.23 Georgia,serif;letter-spacing:-.55px;margin:13px 0 15px;color:#ece7d8;text-wrap:pretty}
+#commandCenter #workDetail h3{font:600 10px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:1.25px;text-transform:uppercase;color:#b7c3b5;margin:27px 0 11px}
+#commandCenter #workDetail>.work-status{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:5px 8px;margin:0 0 8px;border:1px solid #b8c8a91e;border-radius:5px;background:#abc3a806;font-size:10px;line-height:1.5}
+#commandCenter .work-description{max-width:72ch;font-size:13px;line-height:1.85;color:#c1cec2;margin:14px 0 18px;text-wrap:pretty}
+#commandCenter #workDetail .panel-note{font-size:11px;line-height:1.75;margin:12px 0 15px;color:#90a7a1}
+#commandCenter .work-warning{font-size:11px;line-height:1.75;color:#d5b499;margin:15px 0;padding:10px 13px;border-left-color:#ad8460;background:#c5966b06;border-radius:0 6px 6px 0}
+#commandCenter .work-facts{grid-template-columns:105px minmax(0,1fr);gap:10px 18px;margin:21px 0;padding:17px 0;border-top:1px solid var(--command-line);border-bottom:1px solid var(--command-line);font-size:11px;line-height:1.8}
+#commandCenter .work-facts dt{color:#8fa6a1}#commandCenter .work-facts dd{color:#c3cec3;min-width:0;overflow-wrap:anywhere}
+#commandCenter .goal-actions{flex-wrap:wrap;gap:8px;margin:19px 0}
+#commandCenter .goal-actions button{min-height:39px;padding:9px 12px;font-size:11px;background:#afc0a909;border-color:#b5c1aa2e;color:#cfd8c9}
+#commandCenter .goal-actions button:hover{background:#afc0a914;border-color:#b5c1aa55}
+#commandCenter .goal-actions button.primary{background:#d4c6a7;color:#16242a;border-color:#dfcfad}
+#commandCenter .linked-work,#commandCenter #workDetail .artifact-link{min-height:44px;padding:12px 13px;border-radius:7px;background:#0b1a2166;border-color:#b3c1a921;box-shadow:inset 0 1px #ffffff03;color:#cbd6c8;font-size:12px;line-height:1.65;transition:background-color .18s,border-color .18s}
+#commandCenter .linked-work:hover,#commandCenter #workDetail .artifact-link:hover{background:#afc0a90d;border-color:#c3b58c5b}
+#commandCenter .linked-work small{font-size:10px;line-height:1.5;color:#91a89f;margin-top:5px}
+#commandCenter .work-empty{padding:25px 15px;color:#8fa7a0;font-size:12px;line-height:1.9}
+#commandCenter #workDetail>.work-empty{padding:19px 1px}#commandCenter #workDetail .work-empty h2{font-size:27px;color:#c4d1c3}
+#commandCenter .goal-history,#commandCenter .prompt-history{margin-top:24px;padding-top:16px;border-top:1px solid var(--command-line);color:#a5b7ac;font-size:11px;line-height:1.75}
+#commandCenter .goal-history summary,#commandCenter .prompt-history summary{cursor:pointer;min-height:28px;color:#bfcbbd;font-size:11px}
+#commandCenter .goal-history li{padding-left:5px;margin:15px 0;color:#a7baae}
+#commandCenter .goal-history strong{font-weight:500;color:#d1dacc}
+#commandCenter .prompt-history article{margin-top:16px;padding-top:13px;border-top:1px solid #b8c8a911}
+#commandCenter .prompt-history .work-description{font-size:12px}
+#commandCenter #workDetail .work-back{margin-bottom:23px;font-size:11px;min-height:29px;color:#c4b99d}
+#commandCenter #moreWork{font-size:11px;min-height:40px;border-color:#acbba72b;background:#afc0a906;color:#bdcdbf}
+#commandCenter #editGoalForm textarea{font-size:13px;line-height:1.8;border-color:#a8bba22c;background:#0a171e}
+#commandCenter #editGoalForm fieldset{border-color:var(--command-line);background:#0d1b2244}
+#commandCenter #editGoalForm .workspace-check{font-size:12px;min-height:28px}
+#commandCenter button:focus-visible,#commandCenter input:focus-visible,#commandCenter select:focus-visible,#commandCenter textarea:focus-visible,#commandCenter summary:focus-visible,#commandCenter #workDetail:focus-visible{outline:2px solid #d4c49e;outline-offset:3px}
+@media(min-width:1700px){#commandCenter{padding:42px 52px 50px}#commandCenter .command-columns{gap:30px}#commandCenter #workDetail{padding:32px 36px}#commandCenter #workDetail h2{font-size:32px}}
+@media(max-width:1100px){
+  #commandCenter{padding:27px 26px 35px}
+  #commandCenter .command-columns{grid-template-columns:minmax(240px,.86fr) minmax(0,1.14fr);gap:18px}
+  #commandCenter #workDetail{padding:22px}
+  #commandCenter #workDetail h2{font-size:26px}
+  #commandCenter .work-row{padding:14px 12px 13px 14px}
+  #commandCenter .work-facts{grid-template-columns:87px minmax(0,1fr);gap:9px 12px}
+}
+@media(max-width:800px){
+  #commandCenter{padding:24px}
+  #commandCenter .command-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+  #commandCenter #workDetail{width:100%;padding:24px;min-height:220px}
+  #commandCenter .command-tools{grid-template-columns:minmax(0,1fr) 150px;gap:12px}
+}
+@media(max-width:700px){
+  #commandCenter{padding:20px 14px 28px;scroll-padding-block:16px}
+  #commandCenter .command-heading{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px 9px;margin-bottom:20px}
+  #commandCenter .command-heading h1{grid-column:1/-1;grid-row:1;font-size:32px;letter-spacing:-.8px}
+  #commandCenter .command-heading button{font-size:10px;white-space:normal;line-height:1.45;min-width:0;min-height:44px;padding:10px 8px;overflow-wrap:anywhere}
+  #commandCenter #quickFindButton{grid-column:1;grid-row:2;width:100%;margin:0}
+  #commandCenter #commandNew{grid-column:2;grid-row:2;width:100%;margin:0}
+  #commandCenter #connectionDetails{margin-bottom:20px}
+  #commandCenter #connectionDetails summary{padding:11px 12px;min-height:44px;overflow-wrap:anywhere}
+  #commandCenter #connectionBody{padding:2px 12px 12px}
+  #commandCenter .command-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+  #commandCenter .command-tools label{font-size:10px;gap:7px}
+  #commandCenter .command-tools input,#commandCenter .command-tools select{font-size:12px;min-height:44px}
+  #commandCenter #workFilters{gap:4px;margin-top:17px;padding-bottom:15px}
+  #commandCenter #workFilters button{min-height:40px;padding:9px 10px;font-size:10px}
+  #commandCenter #workFilters span{font-size:9px;margin-left:5px}
+  #commandCenter #commandNotice:empty{height:17px}
+  #commandCenter .command-columns{gap:19px}
+  #commandCenter #workList{padding:3px;border-radius:8px}
+  #commandCenter .work-row{padding:14px 11px 13px 13px;min-height:94px}
+  #commandCenter .work-row strong{font-size:12px;line-height:1.75;margin:8px 0}
+  #commandCenter .work-row-top{font-size:10px;gap:8px;align-items:flex-start}
+  #commandCenter .work-row .work-status{font-size:9px;max-width:48%}
+  #commandCenter .work-row small{font-size:9px}
+  #commandCenter #workDetail{padding:21px 17px 23px;border-radius:9px;scroll-margin-block:16px}
+  #commandCenter #workDetail h2{font-size:26px;line-height:1.25;letter-spacing:-.5px}
+  #commandCenter #workDetail h3{margin-top:25px;font-size:9px;letter-spacing:1.1px}
+  #commandCenter .work-description{font-size:12px;line-height:1.9}
+  #commandCenter .work-facts{grid-template-columns:76px minmax(0,1fr);gap:10px 12px;font-size:10px;padding:15px 0}
+  #commandCenter .goal-actions button{min-height:44px;font-size:10px}
+  #commandCenter .linked-work,#commandCenter #workDetail .artifact-link{font-size:11px;min-height:44px;padding:12px}
+  #commandCenter #editGoalForm .workspace-check{min-height:36px;font-size:11px}
+  #commandCenter .goal-history ol{padding-left:16px}
+  #commandCenter #moreWork{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#commandCenter *{transition:none!important;scroll-behavior:auto!important}}
+
+/* Compact recorded work without discarding the original text or evidence. */
+#commandCenter #workDetail[data-view-record] > h2.work-detail-title{font-size:24px;line-height:1.3;max-width:48ch;overflow-wrap:anywhere;margin:12px 0}
+#commandCenter .work-row strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#commandCenter .internal-activity-option{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:11px;color:var(--command-muted);width:max-content;max-width:100%;min-height:32px;cursor:pointer}
+#commandCenter .internal-activity-option input{width:16px;height:16px;margin:0;accent-color:#d4c6a7}
+#commandCenter .work-disclosure{margin:15px 0;border-top:1px solid var(--command-line);padding-top:10px}
+#commandCenter .work-disclosure > button{display:flex;align-items:center;gap:8px;min-height:36px;padding:7px 9px;color:inherit;font:inherit;font-size:12px;text-align:left;background:transparent;border:1px solid transparent;border-radius:6px;cursor:pointer}
+#commandCenter .work-disclosure > button::before{content:'▸';font-size:11px}
+#commandCenter .work-disclosure > button[aria-expanded=true]::before{content:'▾'}
+#commandCenter .work-disclosure > button:hover{background:#afc0a910;border-color:var(--command-line)}
+#commandCenter .work-disclosure [hidden]{display:none!important}
+#commandCenter .assignment-trail > button::before,#commandCenter .assignment-trail > button[aria-expanded=true]::before{content:'';width:5px;height:5px;border-inline-end:1px solid currentColor;border-block-end:1px solid currentColor;transform:rotate(-45deg)}
+#commandCenter .assignment-trail > button[aria-expanded=true]::before{transform:translateY(-1px) rotate(45deg)}
+#commandCenter .assignment-trail-note{margin:8px 9px;color:var(--command-muted,#b3bfd4);font-size:12px;line-height:1.5}
+#commandCenter .assignment-trail-list{list-style:none;margin:8px 9px 12px;padding:0 0 0 12px;border-inline-start:1px solid var(--command-line)}
+#commandCenter .assignment-trail-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;padding:5px 0;color:var(--command-ink,#edf3ff);font-size:13px}
+#commandCenter .assignment-trail-list time{color:var(--command-muted,#b3bfd4);font-size:11px;font-variant-numeric:tabular-nums}
+#commandCenter .assignment-trail-empty{margin:8px 9px 12px;font-size:12px;line-height:1.5}
+#commandCenter .full-goal .work-description{font-size:13px;line-height:1.7;max-height:42vh;overflow:auto;white-space:pre-wrap;padding-right:8px}
+@media(max-width:600px){#commandCenter #workDetail[data-view-record] > h2.work-detail-title{font-size:21px}.work-disclosure > button{min-height:44px}}
+
+/* Command's operational surface borrows the Core's moonlit blue-silver scale.
+   Preserve the work-surface layout and reserve warmth for actionable warnings. */
+.topdown #commandCenter.command-moonlit {
+  --command-ink: #eef4ff;
+  --command-muted: #afbdd5;
+  --command-line: #a0b7e32f;
+  --command-accent: #a8c7ff;
+  --command-surface: #141d33;
+  --command-control: #10182b;
+  --command-selection: #303f62;
+  --command-selection-line: #a8c7ff88;
+  color: var(--command-ink);
+  background: radial-gradient(ellipse at 24% 0, #1c2949 0, #121a2f 47%, #0e1628 87%);
+  scrollbar-color: #a0b7e363 transparent;
+}
+.topdown #commandCenter.command-moonlit :is(.command-heading h1, #workDetail h2, .work-row strong) { color: var(--command-ink); }
+.topdown #commandCenter.command-moonlit :is(#connectionDetails, #workList, #quickFindButton) {
+  background: var(--command-surface); border-color: var(--command-line); color: var(--command-ink);
+}
+.topdown #commandCenter.command-moonlit #workDetail {
+  background: linear-gradient(158deg, #1b2742, var(--command-surface) 52%);
+  border-color: #a0b7e34d;
+  box-shadow: 0 10px 24px #060a1680, inset 0 1px #c6dfff12;
+}
+.topdown #commandCenter.command-moonlit .command-tools :is(input, select) {
+  background: var(--command-control); border-color: #a0b7e35b; color: var(--command-ink);
+}
+.topdown #commandCenter.command-moonlit .command-tools :is(input, select):focus {
+  border-color: var(--command-selection-line); box-shadow: 0 0 0 3px #a8c7ff19;
+}
+.topdown #commandCenter.command-moonlit .command-tools input::placeholder,
+.topdown #commandCenter.command-moonlit .work-row small { color: var(--command-muted); }
+.topdown #commandCenter.command-moonlit :is(.work-row:hover, #workFilters button:hover) {
+  background: #22304d; border-color: #a0b7e34d;
+}
+.topdown #commandCenter.command-moonlit :is(.work-row, #workFilters button)[aria-pressed="true"] {
+  background: var(--command-selection); border-color: var(--command-selection-line); color: var(--command-ink);
+}
+.topdown #commandCenter.command-moonlit .work-row::before { background: var(--command-accent); }
+.topdown #commandCenter.command-moonlit :is(#commandNew, .goal-actions button.primary) {
+  color: #10203d; background: var(--command-accent); border-color: #c6dfff;
+}
+.topdown #commandCenter.command-moonlit :is(#commandNew, .goal-actions button.primary):hover { background: #c6dfff; }
+.topdown #commandCenter.command-moonlit :is(.linked-work, #workDetail .artifact-link, .goal-actions button:not(.primary), #moreWork) {
+  background: #202d49; border-color: #a0b7e352; color: var(--command-ink);
+}
+.topdown #commandCenter.command-moonlit :is(.linked-work, #workDetail .artifact-link, .goal-actions button:not(.primary), #moreWork):hover {
+  background: #2b3b5b; border-color: var(--command-selection-line);
+}
+.topdown #commandCenter.command-moonlit #workDetail > .work-status {
+  background: #24314e; border-color: #a0b7e349;
+}
+.topdown #commandCenter.command-moonlit .work-status[data-category=queued] { color: #c3cbef; }
+.topdown #commandCenter.command-moonlit .work-status[data-category=attention] { color: #f1c69e; }
+.topdown #commandCenter.command-moonlit :is(#commandNotice, #workDetail > .eyebrow, #workDetail .work-back) { color: var(--command-muted); }
+.topdown #commandCenter.command-moonlit .internal-activity-option input { accent-color: var(--command-accent); }
+.topdown #commandCenter.command-moonlit :is(button, input, select, textarea, summary, #workDetail):focus-visible {
+  outline-color: var(--command-accent);
+}
+
+/* Filters share one quiet row on wide layouts; narrow screens get full search
+   width without sacrificing either 44px native select. */
+.topdown #commandCenter.command-moonlit .command-tools {
+  grid-template-columns: minmax(0,1fr) minmax(7rem,10rem) minmax(8rem,10rem);
+}
+@media (max-width:700px) {
+  .topdown #commandCenter.command-moonlit .command-tools { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .topdown #commandCenter.command-moonlit .command-search { grid-column: 1/-1; }
+}
+
+/* The Core handoff is a read-only view, not a second Command filter preset. */
+#commandCenter #workShadowScope[hidden],
+#commandCenter[data-shadow-scope] :is(
+  #commandNew, #commandNotice, .command-tools [for="workKind"], .command-tools [for="workShadow"],
+  .internal-activity-option, [data-command-external-slot]
+) {
+  display: none;
+}
+.topdown #commandCenter.command-moonlit[data-shadow-scope] .command-tools {
+  grid-template-columns: minmax(0, 1fr);
+}
+#commandCenter #workShadowScope {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin: .5rem 0 1rem;
+}
+#workShadowScope h2 { margin: 0; color: var(--command-ink); font-size: 1rem; }
+#workShadowScope p { margin: .25rem 0 0; color: var(--command-muted); font-size: .75rem; }
+#workShadowScope .work-back { min-height: 44px; }
+
+#workDetail .work-reference-label { overflow-wrap: anywhere; }
+#commandCenter[data-pinned-scope] :is(#connectionDetails,.command-tools,#workFilters,#workTriage,[aria-label="Work list"]) { display:none; }
+#commandCenter[data-pinned-scope] .command-columns { grid-template-columns:minmax(0,1fr); }
+#commandCenter .work-pin-control { display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .65rem;margin:.7rem 0;font-size:.75rem; }
+#commandCenter .work-pin-control button { min-height:44px;border:1px solid var(--command-line);border-radius:6px;background:var(--command-control);color:var(--command-ink);padding:.35rem .65rem; }
+#commandCenter .work-pin-control button[aria-pressed=true] { border-color:var(--command-selection-line);background:var(--command-selection); }
+
+/* Triage stays readable and keyboard reachable at phone widths. */
+#commandCenter #workTriage[hidden] { display: none; }
+#commandCenter #workTriage {
+  max-width: 1320px;
+  margin: .55rem 0 .8rem;
+}
+#commandCenter #workAttentionReasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .35rem;
+}
+#commandCenter #workAttentionReasons button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .6rem;
+  border: 1px solid var(--command-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--command-ink);
+  font-size: .74rem;
+}
+#commandCenter #workAttentionReasons button:hover,
+#commandCenter #workAttentionReasons button[aria-pressed="true"] {
+  background: #adc7ed16;
+  border-color: var(--command-accent);
+}
+#commandCenter #workAttentionReasons button:focus-visible {
+  outline: 2px solid var(--command-accent);
+  outline-offset: 1px;
+}
+#commandCenter #workAttentionReasons button span,
+#commandCenter #workTriageHint {
+  color: var(--command-muted);
+  font-variant-numeric: tabular-nums;
+}
+#commandCenter #workAttentionReasons button span { margin-inline-start: .25rem; }
+#commandCenter #workTriageHint { margin: .4rem 0 0; font-size: .74rem; line-height: 1.45; }
+
+#commandCenter .goal-breakdown-note,
+#commandCenter .goal-breakdown-empty {
+  margin: 8px 9px 12px;
+  color: var(--command-muted, #b3bfd4);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#commandCenter .goal-breakdown-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0 9px .65rem;
+}
+#commandCenter .goal-breakdown-filters button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .3rem .5rem;
+  border: 1px solid var(--command-line, #91a5c33b);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--command-ink, #e4ebf6);
+  font-size: .73rem;
+  overflow-wrap: anywhere;
+}
+#commandCenter .goal-breakdown-filters button:hover,
+#commandCenter .goal-breakdown-filters button[aria-pressed="true"] {
+  border-color: var(--command-accent, #a8c7ff);
+  background: #a8c7ff12;
+}
+#commandCenter .goal-breakdown-filters button span {
+  color: var(--command-muted, #b3bfd4);
+  font-variant-numeric: tabular-nums;
+}
+#commandCenter .goal-breakdown-rows { margin: 0 9px .8rem; }
+#commandCenter .goal-breakdown-rows .linked-work {
+  min-height: 44px;
+  width: 100%;
+  text-align: left;
+}
+#commandCenter .goal-breakdown-rows .linked-work strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+#commandCenter .goal-assignment-breakdown button:focus-visible {
+  outline: 2px solid var(--command-accent, #a8c7ff);
+  outline-offset: 2px;
+}

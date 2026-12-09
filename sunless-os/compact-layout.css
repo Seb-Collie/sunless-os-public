@@ -1,0 +1,22 @@
+/* Keep navigation and room controls reachable on tall, compact viewports. */
+@media(min-width:701px) and (max-width:900px){
+  header{padding-left:99px}
+  .brand{font-size:22px}.brand .brand-mark{display:none}
+  #viewNav{gap:12px}
+}
+@media(max-width:360px){
+  .film-actor[data-agent="1"]{width:130px}
+  .film-actor[data-agent="5"]{left:80%!important;width:80px}
+}
+@media(min-width:701px) and (max-width:1000px) and (max-aspect-ratio:1/1){
+  .film-actor{top:76%!important}
+  .film-actor[data-agent="5"]{top:68%!important}
+  .film-stations{inset:auto 24px 112px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  .film-station{position:relative;left:auto!important;top:auto!important;transform:none!important;flex:0 1 auto;max-width:100%;min-height:44px;background:#0a161deb}
+  button.film-station:active:not(:disabled){transform:none!important}
+  .film-station-cue{max-width:210px}
+  .film-caption-hint,.film-caption-divider{display:none}
+  .film-caption-line{font-size:16px}
+  .film-options{gap:10px;right:24px}
+  .film-scene-mark{display:none}
+}

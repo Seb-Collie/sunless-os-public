@@ -1,0 +1,129 @@
+/* Existing work surfaces share the overhead world's calm materials and type. */
+.topdown #commandCenter{--command-ink:#edf1e7;--command-muted:#b4c9d6;--command-line:#9eb8cb30;padding:28px 32px 36px}
+.topdown #commandCenter .command-heading{margin-bottom:16px;gap:10px}
+.topdown #commandCenter .command-heading h1{font-size:30px}
+.topdown #commandCenter .command-heading button{font-size:12px;min-height:44px;border-radius:11px}
+.topdown #commandCenter #connectionDetails{margin-bottom:16px;background:#203c54;border-color:#8eabc435;border-radius:11px}
+.topdown #commandCenter #connectionDetails summary{padding:8px 13px;min-height:36px;font-size:12px;color:#bfd1dc}
+.topdown #commandCenter #connectionBody{font-size:13px;color:#c4d3da}
+.topdown #commandCenter .command-tools{gap:12px;grid-template-columns:minmax(0,1fr) 164px}
+.topdown #commandCenter .command-tools label{font-size:12px;letter-spacing:0;gap:6px;color:#c0d1da}
+.topdown #commandCenter .command-tools input,.topdown #commandCenter .command-tools select{background:#152f47;border-color:#90abc74d;border-radius:11px;font-size:14px;padding:10px 12px;min-height:44px;box-shadow:inset 0 2px 5px #081f3522}
+.topdown #commandCenter .command-tools input::placeholder{color:#a9c0d1}
+.topdown #commandCenter .internal-activity-option{min-height:44px;margin:4px 0 0;font-size:12px;gap:9px;color:#b9ceda}
+.topdown #commandCenter #workFilters{margin:4px 0 0;gap:5px;padding-bottom:10px;border-color:var(--command-line)}
+.topdown #commandCenter #workFilters button{min-height:40px;font-size:12px;padding:8px 12px;border-radius:10px;color:#b9ceda}
+.topdown #commandCenter #workFilters button[aria-pressed=true]{background:#34556e;border-color:#e8cf9780;color:#f1e7cf;box-shadow:inset 0 1px #fff1}
+.topdown #commandCenter #workFilters span{font-size:11px;margin-left:7px;color:#b9ced5}
+.topdown #commandCenter #commandNotice:empty{height:12px}
+.topdown #commandCenter #workCount{font-size:12px;line-height:1.5;letter-spacing:0;color:#b0c6d5;margin-bottom:9px}
+.topdown #commandCenter .command-columns{gap:20px}
+.topdown #commandCenter #workList{border-radius:14px;background:#1c344e;border-color:#8ca6bf38;padding:5px}
+.topdown #commandCenter .work-row{padding:15px 15px 14px;border-radius:10px;min-height:108px;border-bottom-color:#9bb6ca1c}
+.topdown #commandCenter .work-row:hover{background:#2a465f;border-color:#9bb6ca3b}
+.topdown #commandCenter .work-row[aria-pressed=true]{background:#31516a;border-color:#e7cf9677;box-shadow:inset 0 1px #fff1}
+.topdown #commandCenter .work-row:before{background:#efd39c;width:3px;top:14px;bottom:14px}
+.topdown #commandCenter .work-row-top{font-size:12px;color:#c2d3db;gap:12px}
+.topdown #commandCenter .work-row strong{font-size:14px;line-height:1.55;font-weight:600;letter-spacing:0;color:#eef0e5;margin:7px 0 9px}
+.topdown #commandCenter .work-row small{font-size:11px;color:#b3c8d5;line-height:1.5}
+.topdown #commandCenter .work-row .work-status{font-size:11px;color:#c1d2da}
+.topdown #commandCenter .work-status[data-category=attention]{color:#f1c69e}
+.topdown #commandCenter .work-status[data-category=finished]{color:#c1d4e6}
+.topdown #commandCenter .work-status[data-category=queued]{color:#e2d1a9}
+.topdown #commandCenter #workDetail{background:#223d56;border-color:#96aec44d;border-radius:17px;padding:25px 28px 28px;box-shadow:0 5px 0 #0b203638,inset 0 1px #fff1}
+.topdown #commandCenter #workDetail>.eyebrow{font-size:10px;letter-spacing:1.3px;color:#d4d9c7}
+.topdown #commandCenter #workDetail[data-view-record]>h2.work-detail-title{font-size:25px;line-height:1.3;letter-spacing:-.4px;max-width:40ch;margin:11px 0 15px}
+.topdown #commandCenter #workDetail h3{font:650 12px/1.5 'Avenir Next',-apple-system,sans-serif;letter-spacing:.4px;color:#d7e2df;text-transform:none;margin:25px 0 10px}
+.topdown #commandCenter #workDetail>.work-status{padding:5px 9px;font-size:12px;border-color:#99b1c34d;background:#2b4960;border-radius:8px}
+.topdown #commandCenter .work-description{font-size:14px;line-height:1.75;color:#d1dfe1;letter-spacing:0}
+.topdown #commandCenter #workDetail .panel-note{font-size:12px;line-height:1.65;color:#b8ccd9}
+.topdown #commandCenter .work-warning{font-size:13px;line-height:1.65;color:#f0cca6;background:#ba864512;border-radius:0 10px 10px 0}
+.topdown #commandCenter .work-facts{font-size:12px;line-height:1.7;gap:9px 15px;padding:15px 0;margin:19px 0}
+.topdown #commandCenter .work-facts dt{color:#b4c9d6}.topdown #commandCenter .work-facts dd{color:#dae4e3}
+.topdown #commandCenter .goal-actions{gap:9px;margin:17px 0}
+.topdown #commandCenter .goal-actions button{min-height:44px;font-size:12px;padding:10px 13px;background:#304f67;border-color:#9ab2c442;border-radius:10px;color:#e1e9e0}
+.topdown #commandCenter .goal-actions button.primary{background:#edce94;color:#27354b;border-color:#f3dcac}
+.topdown #commandCenter .linked-work,.topdown #commandCenter #workDetail .artifact-link{font-size:13px;padding:13px 14px;background:#29475f;border-color:#8ea9bf3b;border-radius:11px;color:#e1e9e1;box-shadow:none}
+.topdown #commandCenter .linked-work small{font-size:11px;color:#bcd0da;margin-top:5px}
+.topdown #commandCenter .linked-work:hover,.topdown #commandCenter #workDetail .artifact-link:hover{background:#34546c;border-color:#d3c9a266}
+.topdown #commandCenter .work-disclosure>button,.topdown #commandCenter .goal-history summary{min-height:44px;font-size:13px;line-height:1.6;color:#dbe6df;border-radius:9px}
+.topdown #commandCenter .full-goal .work-description,.topdown #commandCenter .prompt-history .work-description{font-size:13px;color:#d1dfe1;line-height:1.75}
+.topdown #commandCenter .goal-history,.topdown #commandCenter .prompt-history{font-size:12px;color:#c7d8dc}
+.topdown #commandCenter .goal-history li{color:#c5d7dc}.topdown #commandCenter .goal-history strong{color:#f0ead8;font-weight:600}
+.topdown #commandCenter .work-empty{font-size:14px;color:#bcd0da;line-height:1.75}
+.topdown #commandCenter #workDetail .muted{font-size:12px;color:#b7ccd9}
+.topdown #commandCenter #moreWork{min-height:44px;font-size:12px;background:#29475f;border-color:#8ea9bf3b;border-radius:10px}
+.topdown #commandCenter #editGoalForm textarea{font-size:14px;background:#19324b;border-color:#94adc84d;border-radius:11px}
+.topdown #commandCenter #editGoalForm .workspace-check{min-height:44px;font-size:12px}
+
+/* Header and close stay outside the scrolling Activity rows. */
+.topdown #activityPanel{width:320px;top:96px;right:24px;padding:17px 19px 13px;display:flex;flex-direction:column;max-height:calc(100dvh - 176px);overflow:hidden;background:#213950;border-color:#94abc44d;border-radius:17px;box-shadow:0 14px 34px #071c3866,inset 0 1px #fff1;backdrop-filter:none}
+.topdown #activityPanel>.section-kicker{font-size:11px;letter-spacing:1.2px;flex-shrink:0;color:#d7e1df;min-height:44px}
+.topdown #closeActivity{width:44px;height:44px;min-width:44px;border-radius:11px;background:#2d4a63;border-color:#9bb2c444;color:#e8ece4;font-size:23px;box-shadow:none}
+.topdown #activityPanel .pulse-count{flex-shrink:0;margin:9px 0 18px;gap:12px}
+.topdown #activityPanel .pulse-count strong{font-size:37px;color:#eddda9}
+.topdown #activityPanel .pulse-count>span{font-size:12px;color:#c3d4dc}
+.topdown #activityPanel .activity-divider{flex-shrink:0;margin:0 0 15px;background:#9ab3c32b}
+.topdown #activityPanel .activity-heading{font-size:13px;color:#dce5de;flex-shrink:0;padding-bottom:3px}
+.topdown #activityPanel .activity-heading>span{font-size:8px;color:#b9cdd9;border-color:#a0b7c42f;padding:4px 6px;border-radius:5px;letter-spacing:.7px}
+.topdown #activityFeed{overflow:auto;min-height:0;flex:1 1 auto;scrollbar-width:thin;scrollbar-color:#859fb455 transparent;overscroll-behavior:contain;scroll-padding-block:8px}
+.topdown #activityPanel .signal{display:grid;grid-template-columns:6px minmax(0,1fr);gap:12px;padding:15px 3px;min-height:118px;border-bottom-color:#9bb4c52b;flex-shrink:0}
+.topdown #activityPanel .signal:hover{background:#2c4961;border-radius:10px}
+.topdown #activityPanel .signal strong{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;line-height:1.5;color:#edf0e7;font-weight:600}
+.topdown #activityPanel .signal em{font-size:11px;line-height:1.5;color:#c6d7df;margin:0;max-width:58%;text-align:right}
+.topdown #activityPanel .signal-title{font-size:13px;line-height:1.5;color:#cedce1;margin:7px 0;min-height:3em;-webkit-line-clamp:2}
+.topdown #activityPanel .signal small{font-size:11px;color:#b7cedc;line-height:1.5}
+.topdown #activityPanel .signal-state{margin-top:7px}
+.topdown #activityPanel .signal-empty p{font-size:19px;color:#e5eade}.topdown #activityPanel .signal-empty small{font-size:13px;color:#bdd1dc}
+.topdown #allAssignments{flex-shrink:0;min-height:44px;margin-top:8px;padding:10px 3px 3px;font-size:12px;color:#ecd5a3}
+
+/* Inspection uses the same readable scale as the task detail. */
+.topdown #panel:has(.character-profile) .description{font-size:13px;line-height:1.75;color:#c6d7de}
+.topdown #panel:has(.character-profile) #homeHub{min-height:44px;font-size:12px;padding:9px 11px;background:#2d4b64;border-radius:10px;color:#dce7de}
+.topdown #panel:has(.character-profile) .task-card{font-size:14px;font-weight:600;line-height:1.6;padding:16px;background:#29445d;border-color:#8da8bc38;border-radius:12px;box-shadow:none}
+.topdown #panel:has(.character-profile) .task-meta{font-size:11px;line-height:1.55;gap:8px;color:#c4d6dd}
+.topdown #panel:has(.character-profile) .task-detail{font-size:13px;font-weight:400;line-height:1.75;color:#c7d9e0}
+.topdown #panel:has(.character-profile) .task-card>.muted{font-size:11px;color:#b9cfdc;line-height:1.5;font-weight:400}
+.topdown #panel:has(.character-profile) .artifact-link{min-height:44px;font-size:12px;background:#35536b;color:#e0e9e1;border-radius:10px;border-color:#9bb2c43b}
+.topdown #panel:has(.character-profile) #newTask{min-height:44px;font-size:12px;background:#edce94;color:#27354b;border-radius:11px;box-shadow:0 3px 0 #13273b44}
+.topdown #panel:has(.character-profile) .panel-note{font-size:12px;color:#b5cbd8;line-height:1.65}
+
+@media(max-width:1100px){.topdown #commandCenter{padding:24px}.topdown #commandCenter .command-columns{gap:16px}.topdown #commandCenter #workDetail{padding:23px}}
+@media(max-width:700px){
+ .topdown #commandCenter{padding:15px 14px 24px}
+ .topdown #commandCenter .command-heading{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+ .topdown #commandCenter .command-heading h1{grid-column:1;grid-row:1;font-size:24px;letter-spacing:-.5px}
+ .topdown #commandCenter #quickFindButton{grid-column:2;grid-row:1;min-height:40px;padding:8px 9px;font-size:11px;width:auto;white-space:nowrap}
+ /* The same New goal action remains in the fixed app header. */
+ .topdown #commandCenter #commandNew{display:none}
+ .topdown #commandCenter #connectionDetails{margin-bottom:12px}.topdown #commandCenter #connectionDetails summary{font-size:11px;padding:8px 10px;min-height:34px}
+ .topdown #commandCenter .command-tools{grid-template-columns:minmax(0,1fr) 105px;gap:8px}
+ .topdown #commandCenter .command-tools label{font-size:11px;gap:5px}
+ .topdown #commandCenter .command-tools input,.topdown #commandCenter .command-tools select{font-size:13px;min-height:44px;padding:9px 10px}
+ .topdown #commandCenter .internal-activity-option{font-size:11px;min-height:44px;margin-top:2px}
+ .topdown #commandCenter #workFilters{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:thin;scrollbar-color:#8ca7bd77 transparent;gap:4px;padding:2px 2px 9px;margin-top:2px;scroll-padding-inline:4px}
+ .topdown #commandCenter #workFilters button{flex:0 0 auto;min-height:44px;white-space:nowrap;padding:9px 10px;font-size:11px}
+ .topdown #commandCenter #workFilters span{font-size:10px;margin-left:6px}
+ .topdown #commandCenter #commandNotice:empty{height:9px}.topdown #commandCenter #workCount{font-size:11px;margin-bottom:8px}
+ .topdown #commandCenter .work-row{min-height:109px;padding:14px 12px;border-radius:10px}.topdown #commandCenter .work-row strong{font-size:14px;line-height:1.55}
+ .topdown #commandCenter .work-row-top{font-size:11px;gap:9px}.topdown #commandCenter .work-row .work-status{font-size:10px}.topdown #commandCenter .work-row small{font-size:11px}
+ .topdown #commandCenter #workDetail{padding:20px 16px;border-radius:14px}.topdown #commandCenter #workDetail[data-view-record]>h2.work-detail-title{font-size:22px;line-height:1.35}
+ .topdown #commandCenter .work-description{font-size:14px;line-height:1.7}.topdown #commandCenter .work-facts{grid-template-columns:72px minmax(0,1fr);font-size:12px;gap:10px}
+ .topdown #commandCenter .goal-actions button{font-size:12px}.topdown #commandCenter .linked-work,.topdown #commandCenter #workDetail .artifact-link{font-size:13px}
+ .topdown #activityPanel{left:72px;right:14px;top:118px;width:auto;padding:13px 15px 10px;max-height:calc(100dvh - 186px)}
+ .topdown #activityPanel .signal{padding:14px 2px;gap:10px;min-height:118px}.topdown #activityPanel .signal em{font-size:10px}
+ .topdown #activityPanel .pulse-count{margin:6px 0 13px}.topdown #activityPanel .activity-divider{margin-bottom:12px}
+ .topdown #panel:has(.character-profile) .description{font-size:13px}.topdown #panel:has(.character-profile) .task-card{padding:14px;font-size:14px}
+}
+@media(max-width:360px){.topdown #activityPanel{padding-inline:12px}.topdown #activityPanel .signal strong{display:block}.topdown #activityPanel .signal em{display:block;max-width:none;text-align:left}.topdown #activityPanel .signal{min-height:134px}.topdown #commandCenter .command-tools{grid-template-columns:minmax(0,1fr) 98px;gap:7px}}
+/* Short inspection windows keep the first assignment in view. */
+@media(max-width:700px) and (max-height:700px){
+ .topdown #panel .td-character-medal{flex-basis:54px;width:54px;height:54px;padding:2px}
+ .topdown #panel .td-character-profile .td-character{width:49px;height:49px}
+ .topdown #panel .td-character-profile{margin-bottom:12px;padding-bottom:10px;gap:12px}
+ .topdown #panel:has(.character-profile) h2{font-size:24px;margin:0 0 9px}
+ .topdown #panel:has(.character-profile) .description{font-size:12px;line-height:1.6;margin-top:10px}
+ .topdown #panel:has(.character-profile) .rule{margin:13px 0 12px}
+ .topdown #panel:has(.character-profile) #panelContent>.label{margin-bottom:9px;font-size:10px}
+}
+@media(max-width:700px){.topdown #commandCenter #workFilters{padding:4px 4px 10px}.topdown #commandCenter #workFilters button{scroll-margin-inline:4px}}

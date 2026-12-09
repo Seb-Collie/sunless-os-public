@@ -1,0 +1,29 @@
+/* Character silhouettes and portrait materials. No simulated task status. */
+.character-art{pointer-events:none}.character-art *{vector-effect:none}.character-body{transform-origin:0 -38px}
+.shadow .character-art{filter:drop-shadow(0 4px 3px #02050c88)}
+.room-shadow .character-art{filter:drop-shadow(0 9px 6px #02050ca6)}
+.shadow:hover .character-art,.shadow:focus-visible .character-art,.room-shadow:hover .character-art,.room-shadow:focus-visible .character-art{filter:drop-shadow(0 0 6px var(--character-color))}
+.shadow .shadow-ring{rx:25;ry:11;stroke-width:.7;stroke-dasharray:2 4}
+.room-shadow .ui-agent-marker{cx:30;cy:-68;r:3.5}
+.shadow .ui-agent-marker{cx:16;cy:-35;r:2.5}
+.character-eye{animation:character-glow 4.8s ease-in-out infinite alternate}
+.character-core{animation:character-glow 3.5s ease-in-out infinite alternate}
+.character-wisp{animation:character-drift 5.8s ease-in-out infinite;transform-origin:0 -65px}
+.character-coil{animation:character-breathe 8s ease-in-out infinite;transform-origin:0 0}
+.character-mantle{animation:character-mantle 7s ease-in-out infinite;transform-origin:0 -85px}
+.character-profile{margin:-9px -7px 21px;--character-color:#d8c493}
+.character-portrait-stage{position:relative;height:190px;display:grid;place-items:center;overflow:hidden;border:1px solid #c1c8b11c;border-radius:13px;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--character-color) 12%,transparent),transparent 66%),linear-gradient(140deg,#1d29326b,#070d17c9);box-shadow:inset 0 1px #f0e9d409,0 12px 30px #0003}
+.character-portrait-stage:before{content:'';position:absolute;width:130px;height:130px;border:1px solid color-mix(in srgb,var(--character-color) 20%,transparent);border-radius:50%;box-shadow:0 0 0 22px #c2ceba04,0 0 0 44px #c2ceba03}
+.character-portrait-stage:after{content:'';position:absolute;inset:12px;border:1px solid #c2ceba0b;clip-path:polygon(0 0,12% 0,12% 1%,1% 1%,1% 12%,0 12%,0 0,100% 0,100% 12%,99% 12%,99% 1%,88% 1%,88% 0,100% 0,100% 100%,88% 100%,88% 99%,99% 99%,99% 88%,100% 88%,100% 100%,0 100%,0 88%,1% 88%,1% 99%,12% 99%,12% 100%,0 100%);pointer-events:none}
+.character-portrait-stage>.shadow-portrait{position:relative;width:162px;height:174px;filter:drop-shadow(0 12px 14px #0008)}
+.character-index{position:absolute;left:13px;bottom:12px;font:8px/1.2 ui-monospace,SFMono-Regular,monospace;letter-spacing:1.5px;color:#95aaa3}
+.character-profile figcaption{text-align:center;font:10px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--character-color);margin-top:13px}
+.resident .shadow-icon{display:block;flex:0 0 39px;width:39px;height:45px}.resident .shadow-icon svg{width:100%;height:100%;overflow:visible}
+.shadow-portrait{overflow:visible;pointer-events:none}
+.realm-paused .character-body *{animation-play-state:paused!important}
+@keyframes character-glow{from{opacity:.72}to{opacity:1}}
+@keyframes character-drift{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes character-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
+@keyframes character-mantle{0%,100%{transform:skewX(-.7deg)}50%{transform:skewX(.7deg)}}
+@media(prefers-reduced-motion:reduce){.character-body *{animation:none!important}}
+@media(max-width:650px){.character-portrait-stage{height:155px}.character-portrait-stage>.shadow-portrait{height:145px}}

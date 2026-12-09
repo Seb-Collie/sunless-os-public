@@ -1,0 +1,125 @@
+/* Optional status badges; no production stylesheet includes this file.
+ * Pair data-status with the matching #sunless-signal-STATUS SVG symbol.
+ * Use a direct child <svg class="sunless-signal__glyph" viewBox="0 0 24 24"
+ * aria-hidden="true"> and a direct child <span> with visible status text.
+ * The class on the SVG is optional. Symbols supply their own geometry.
+ * Text and symbol shape carry meaning independently of color and motion.
+ * Resolve stale working/claimed records to unconfirmed before rendering.
+ * Use "Status unconfirmed" for stale records. A dot-hook complete badge
+ * must say "Turn ended"; the badge cannot establish objective success.
+ * Set data-paused="true" on the wrapper to freeze working motion.
+ * This is a non-interactive badge, not a button or a live-region policy.
+ */
+
+.sunless-signal[data-status] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.25em 0.6em;
+  vertical-align: middle;
+  border: 1px solid #7695b2;
+  border-radius: 0.6em;
+  background: #21374f;
+  color: #e8eee9;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  text-shadow: none;
+  box-shadow: none;
+  animation: none;
+  transition: none;
+}
+
+.sunless-signal[data-status] > svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: inherit;
+  opacity: 1;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
+.sunless-signal[data-status] > span {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  animation: none;
+  transition: none;
+}
+
+.sunless-signal[data-status="queued"] {
+  border-style: dashed;
+  color: #c8d7e3;
+}
+
+.sunless-signal[data-status="working"] {
+  border-color: #a7c4d6;
+  color: #e8eee9;
+}
+
+.sunless-signal[data-status="working"] > svg {
+  animation: sunless-signal-working-breathe 2.8s ease-in-out infinite;
+}
+
+.sunless-signal[data-status="blocked"] {
+  border: 3px double #cdb98f;
+  color: #eed09b;
+}
+
+.sunless-signal[data-status="failed"] {
+  border-color: #d9a9a5;
+  color: #f1c5c1;
+}
+
+.sunless-signal[data-status="complete"] {
+  border-color: #a4bdaa;
+  color: #d3e4d5;
+}
+
+.sunless-signal[data-status="cancelled"] {
+  border-color: #91a6b8;
+  color: #bdcbd6;
+}
+
+.sunless-signal[data-status="unconfirmed"] {
+  border: 2px dotted #c9b9d3;
+  color: #e0d4e8;
+}
+
+/* Pause the whole badge contract, without selecting SVG symbol internals. */
+.sunless-signal[data-status][data-paused="true"],
+.sunless-signal[data-status][data-paused="true"] > svg,
+.sunless-signal[data-status][data-paused="true"] > span {
+  animation-play-state: paused;
+  transition: none;
+}
+
+@keyframes sunless-signal-working-breathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunless-signal[data-status],
+  .sunless-signal[data-status] > svg,
+  .sunless-signal[data-status] > span {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,40 @@
+/* Compact decorative symbols; the owning buttons retain status names and text. */
+.sunless-signal-host.sunless-signal-host {
+  font-size: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  animation: none;
+  overflow: visible;
+}
+.film-actor .film-work-signal.sunless-signal-host { animation: none; }
+.sunless-signal-host > .sunless-signal[data-status] {
+  display: inline-flex;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  max-width: none;
+  padding: 2px;
+  border-radius: 7px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.sunless-signal-host > .sunless-signal[data-status] > svg {
+  width: 16px;
+  height: 16px;
+}
+.film-helper-state.sunless-signal-host > .sunless-signal[data-status] {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  padding: 1px;
+}
+.film-helper-state.sunless-signal-host > .sunless-signal[data-status] > svg {
+  width: 12px;
+  height: 12px;
+}
+.workspace-work-marker.sunless-signal-host { width: 22px; height: 22px; }
+.film-actor[data-status=idle] .film-work-signal { display: none; }
+@media(prefers-reduced-motion:reduce) {
+  .sunless-signal-host > .sunless-signal[data-status] > svg { animation: none; }
+}

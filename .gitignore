@@ -1,0 +1,15 @@
+.codex/
+.playwright-mcp/
+.sunless
+.sunless*
+.env
+.env.*
+node_modules/
+__pycache__/
+*.py[cod]
+*.app
+.DS_Store
+reports/
+*.key
+*.pem
+*.p12

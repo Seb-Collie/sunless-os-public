@@ -1,0 +1,22 @@
+#commandCenter .result-markdown{max-width:72ch;color:#c1cec2;font-size:14px;line-height:1.7;overflow-wrap:anywhere;white-space:normal}
+#commandCenter .result-markdown :is(h4,h5,h6){color:#f0e9d4;font-family:inherit;line-height:1.35;letter-spacing:0;text-transform:none;margin:1.3em 0 .55em}
+#commandCenter .result-markdown h4{font-size:19px}
+#commandCenter .result-markdown h5{font-size:17px}
+#commandCenter .result-markdown h6{font-size:15px}
+#commandCenter .result-markdown>:first-child{margin-top:0}
+#commandCenter .result-markdown p{margin:.7em 0}
+#commandCenter .result-markdown :is(ul,ol){display:block;padding-left:1.6em;margin:.7em 0;list-style-position:outside}
+#commandCenter .result-markdown ul{list-style-type:disc}
+#commandCenter .result-markdown ol{list-style-type:decimal}
+#commandCenter .result-markdown li{display:list-item;margin:.3em 0;padding-left:.15em}
+#commandCenter .result-markdown li>:is(ul,ol){margin:.3em 0}
+#commandCenter .result-markdown a{color:#f1d19a;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#commandCenter .result-markdown a:focus-visible{outline:2px solid #f1d19a;outline-offset:3px;border-radius:2px}
+#commandCenter .result-markdown strong{font-weight:700;color:#e5ece5}
+#commandCenter .result-markdown code{font-family:ui-monospace,monospace;font-size:.9em;background:#10273c;padding:.12em .3em;border-radius:4px;white-space:pre-wrap}
+#commandCenter .result-markdown pre,#commandCenter .result-source{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:42vh;background:#10273c;border:1px solid #40566a;border-radius:8px;padding:14px;font:12px/1.6 ui-monospace,monospace;color:#d4ded9}
+#commandCenter .result-markdown pre code{padding:0;background:none;white-space:pre}
+#commandCenter .result-markdown blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid #829eaf;color:#b9cad4}
+#commandCenter .result-markdown table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;margin:1em 0;font-size:13px}
+#commandCenter .result-markdown :is(th,td){padding:8px 12px;border:1px solid #40566a;text-align:left}
+#commandCenter .result-markdown hr{border:0;border-top:1px solid #40566a;margin:1.3em 0}

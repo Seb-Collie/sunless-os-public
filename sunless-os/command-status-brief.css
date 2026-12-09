@@ -1,0 +1,61 @@
+#commandCenter #commandBriefTrigger {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 44px;
+  border-color: var(--command-line);
+  color: var(--command-ink);
+  background: #a7bdff0b;
+}
+#commandCenter #commandBriefTrigger:hover {
+  border-color: var(--command-accent);
+  background: #a7bdff17;
+}
+#commandCenter[data-shadow-scope] #commandBriefTrigger { display: none; }
+@media (max-width: 700px) {
+  #commandCenter #commandBriefTrigger { padding-inline: .6rem; width: auto; }
+}
+#commandStatusBrief:not([open]) { display: none; }
+#commandStatusBrief {
+  box-sizing: border-box;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(42rem, calc(100dvh - 2rem));
+  padding: clamp(.9rem, 3vw, 1.4rem);
+  overflow: auto;
+  color: var(--core-color-text, #e7ebf4);
+  background: var(--core-color-canvas-elevated, #111b29);
+  border: 1px solid var(--core-color-line, #7080a754);
+  border-radius: var(--core-radius-md, 12px);
+}
+#commandStatusBrief::backdrop { background: #060a13bb; }
+#commandStatusBrief .command-brief-heading,
+#commandStatusBrief .command-brief-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .35rem .65rem;
+}
+#commandStatusBrief h2 { margin: 0; font-size: 1.15rem; }
+#commandStatusBrief p { margin: .5rem 0; font-size: .78rem; color: var(--core-color-text-secondary, #b0bfd6); }
+#commandStatusBrief .command-brief-connection { font-weight: 600; }
+#commandStatusBrief textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 10rem;
+  margin: 0;
+  padding: .65rem;
+  color: inherit;
+  background: var(--core-color-canvas, #0b131c);
+  border: 1px solid var(--core-color-line, #7080a754);
+  border-radius: 8px;
+  font: .8rem/1.65 ui-monospace, monospace;
+  white-space: pre-wrap;
+  resize: vertical;
+}
+#commandStatusBrief button { min-height: 44px; }
+#commandStatusBrief :focus-visible, #commandBriefTrigger:focus-visible {
+  outline: 2px solid var(--core-color-accent, #aec4f3);
+  outline-offset: 2px;
+}
+#commandStatusBrief .command-brief-copy[hidden],
+#commandStatusBrief .command-brief-feedback:empty { display: none; }

@@ -1,0 +1,82 @@
+{
+  "description": "Sunless OS project-scoped local activity notifications. Records prompts, task state and tool names only; no transcripts, tool arguments or tool outputs.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"/ABSOLUTE/PATH/TO/SUNLESS-OS/sunless-os/bridge/hook.py\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"/ABSOLUTE/PATH/TO/SUNLESS-OS/sunless-os/bridge/hook.py\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"/ABSOLUTE/PATH/TO/SUNLESS-OS/sunless-os/bridge/hook.py\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"/ABSOLUTE/PATH/TO/SUNLESS-OS/sunless-os/bridge/hook.py\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"/ABSOLUTE/PATH/TO/SUNLESS-OS/sunless-os/bridge/hook.py\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"/ABSOLUTE/PATH/TO/SUNLESS-OS/sunless-os/bridge/hook.py\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"/ABSOLUTE/PATH/TO/SUNLESS-OS/sunless-os/bridge/hook.py\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

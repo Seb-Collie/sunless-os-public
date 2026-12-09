@@ -1,0 +1,30 @@
+// In-memory Markdown fixtures; all link sends are intercepted, no ledger writes.
+const $=s=>document.querySelector(s),assert=(ok,message)=>{if(!ok)throw new Error(message);};
+const original='### Verified result\n\n**Passed** with *evidence*.\n\n- Preserve prompts\n- Render results\n  1. Nested check\n\n[Local screenshot](</Users/example/Project Files/result.png>) and [Web evidence](https://example.com/report).\n\n```js\nconst safe = "<script>";\n```\n\n<script>window.resultExecuted=true</script>\n\n![Remote image](https://example.com/image.png)\n\n[Unsafe](javascript:alert%281%29)';
+const earlier='## Earlier result\n\n1. Checked storage\n2. Checked capture';
+const now=new Date().toISOString(),capture=(text,sha256)=>({text,sha256,receivedAt:now});
+const task={id:'markdown-result',agent:6,title:'Markdown result verification',source:'dot-hook',status:'complete',detail:'Dot finished this turn',updatedAt:now,artifacts:[],resultCaptures:[capture(earlier,'old'),capture(original,'new')]};
+const state={version:1,revision:1,tasks:[task],missions:[],requests:[],events:[]},before=JSON.stringify(state);
+window.SunlessBridge.receive({type:'state',state});window.SunlessCommand.open('task',task.id);
+const result=$('#workResultText');
+assert(result.querySelector('h6')?.textContent==='Verified result','Heading not rendered');
+assert(result.querySelector('strong')?.textContent==='Passed'&&result.querySelector('em')?.textContent==='evidence','Emphasis not rendered');
+assert(result.querySelectorAll('ul>li').length===2&&result.querySelector('ol>li')?.textContent==='Nested check','Lists not rendered');
+assert(result.querySelector('pre code')?.textContent.includes('const safe = "<script>";'),'Code changed');
+assert(!result.querySelector('script,img,iframe')&&!window.resultExecuted,'Markdown loaded active content');
+assert(!result.querySelector('a[href^="javascript:"]'),'Unsafe link active');
+assert($('#resultSourceBody .result-source').textContent===original,'Original text lost');
+$('#resultSourceToggle').click();assert(!$('#resultSourceBody').hidden,'Original Markdown not accessible');
+const sends=[],send=window.SunlessBridge.send;
+try{window.SunlessBridge.send=message=>{sends.push(message);return true;};
+ result.querySelector('[data-result-path]').click();result.querySelector('[data-result-url]').click();
+}finally{window.SunlessBridge.send=send;}
+assert(sends[0]?.action==='openArtifact'&&sends[0].path==='/Users/example/Project Files/result.png','Local link not routed correctly');
+assert(sends[1]?.action==='openResultLink'&&sends[1].url==='https://example.com/report','Web link not routed correctly');
+assert(location.protocol==='file:','Result link navigated the app');
+$('#resultHistoryToggle').click();assert($('#resultHistoryBody h5')?.textContent==='Earlier result'&&$('#resultHistoryBody ol li'),'Earlier result not formatted');
+assert($('#resultHistoryBody .result-source').textContent===earlier,'Earlier source lost');
+window.SunlessBridge.receive({type:'state',state:{...state,revision:2,tasks:[{...task,updatedAt:new Date(Date.now()+1000).toISOString()}]}});
+assert(!$('#resultSourceBody').hidden&&!$('#resultHistoryBody').hidden,'Live update closed source/history');
+assert(JSON.stringify(state)===before,'Renderer modified source data');
+return {ok:true,ledgerWrites:0,checks:['Headings and emphasis','Nested lists','Code preserved','Inactive HTML and images','Unsafe links rejected','Exact original Markdown accessible','Local file link routing','External link routing without navigation','Earlier result formatting and source','Expansion survives live updates','Source data unchanged']};

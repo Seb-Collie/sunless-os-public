@@ -1,0 +1,45 @@
+// Native --verify-ui only. In-page fixtures in a disposable app/store; no live writes.
+const $=selector=>document.querySelector(selector);
+const assert=(value,message)=>{if(!value)throw new Error(message);};
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const until=async(predicate,message)=>{const end=performance.now()+4500;while(performance.now()<end){if(predicate())return;await wait(30);}throw new Error(message);};
+await until(()=>window.SunlessSignals&&window.SunlessAtlas?.ready&&window.SunlessBridge?.lastState,'Signal integration unavailable');
+const baseline=structuredClone(SunlessBridge.lastState),now=new Date().toISOString();let revision=baseline.revision+1;
+const task=(id,status,extra={})=>({id,title:id,agent:3,hub:4,depth:1,status,phase:'writing',source:'fixture',createdAt:now,updatedAt:now,artifacts:[],...extra});
+const send=tasks=>SunlessBridge.receive({type:'state',state:{...baseline,revision:revision++,tasks}});
+const atlas='.atlas-workspace[data-workspace="4"]';
+send([task('signal-parent','working'),task('signal-helper','blocked',{depth:2,parentTaskId:'signal-parent'})]);
+await until(()=>$(atlas+' .sunless-signal')?.dataset.status==='blocked','Island did not show real mixed attention status');
+assert($(atlas).dataset.working==='true','Attention badge suppressed real active work');
+assert($(atlas+' .atlas-status-glyph').textContent==='!','Integration destroyed fallback glyph text');
+assert($(atlas).getAttribute('aria-label').includes('working'),'Integration lost authoritative accessible name');
+await until(()=>$(atlas+' use').getBBox().width>0,'Bundled SVG symbol did not render');
+assert($('#workspaceRail [data-room="4"] .sunless-signal').dataset.status==='blocked','Rail missing the same real status');
+SunlessUI.enterWorkspace(4);
+await until(()=>SunlessCinema.diagnostics.ready&&!SunlessCinema.diagnostics.transitioning,'Workspace not ready');
+const actor='.film-actor[data-agent="3"]';
+await until(()=>$(actor+' .sunless-signal')?.dataset.status==='working','Working shadow signal missing');
+await until(()=>$('.film-helper[data-task-id="signal-helper"] .sunless-signal')?.dataset.status==='blocked','Helper-specific signal missing');
+assert(!$('.film-actor[data-status="idle"] .sunless-signal'),'Idle shadow acquired a false work badge');
+const glyph=$(actor+' .sunless-signal > svg');
+assert(getComputedStyle(glyph).animationName==='sunless-signal-working-breathe','Working symbol animation not applied');
+document.documentElement.classList.add('realm-paused');
+await until(()=>$(actor+' .sunless-signal').dataset.paused==='true','Signal ignored Pause');
+assert(getComputedStyle(glyph).animationPlayState==='paused','Signal animation continues while paused');
+document.documentElement.classList.remove('realm-paused');
+await until(()=>$(actor+' .sunless-signal').dataset.paused==='false','Signal did not resume');
+send([task('signal-parent','working',{updatedAt:'2020-01-01T00:00:00Z'})]);
+await until(()=>$(actor+' .sunless-signal')?.dataset.status==='unconfirmed','Stale work displayed as active');
+assert(getComputedStyle($(actor+' .sunless-signal > svg')).animationName==='none','Unconfirmed status animates as working');
+assert(!$('.film-helper[data-task-id="signal-helper"]'),'Removed helper remained in environment');
+for(const status of ['queued','failed','complete','cancelled']){
+  send([task('signal-parent',status)]);
+  await until(()=>$(actor+' .sunless-signal')?.dataset.status===status,'Terminal/queued signal mismatch: '+status);
+  assert($(actor+' use').getAttribute('href').endsWith('sunless-signal-'+status),'Wrong symbol: '+status);
+}
+send([task('signal-parent','working')]);
+await until(()=>$(actor+' .sunless-signal')?.dataset.status==='working','Working update failed');
+SunlessUI.leaveWorkspace();
+await wait(100);
+assert($('#activityPanel').hidden,'Signal integration opened recent activity without a click');
+return {ok:true,checks:['actual SVG rendering','island mixed status','rail signal','shadow signal','nested helper signal','idle hidden','pause and resume','stale unconfirmed','terminal symbols','click-only activity'],fixtureRecordsOnly:true};

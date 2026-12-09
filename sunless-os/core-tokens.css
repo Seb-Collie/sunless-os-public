@@ -1,0 +1,84 @@
+/* Sunless Core — semantic design tokens (near-black canvas, single cool-teal accent) */
+:root {
+  color-scheme: dark;
+
+  /* Color — layered opacity on near-black; accent matches realm status teal */
+  --core-color-canvas: #050a0d;
+  --core-color-canvas-elevated: #08141c;
+  --core-color-surface: #0c161c;
+  --core-color-surface-muted: #0f1c23;
+  --core-color-accent: #8ebfa6;
+  --core-color-accent-soft: color-mix(in srgb, var(--core-color-accent) 22%, transparent);
+  --core-color-text: #d9e3dc;
+  --core-color-text-secondary: #a9c0b6;
+  --core-color-muted: #93a6a3;
+  --core-color-line: color-mix(in srgb, var(--core-color-muted) 28%, transparent);
+  --core-color-line-fine: color-mix(in srgb, var(--core-color-accent) 14%, transparent);
+  --core-color-glow: color-mix(in srgb, var(--core-color-accent) 35%, transparent);
+  --core-color-focal: color-mix(in srgb, var(--core-color-accent) 18%, #1e3a41);
+
+  --core-opacity-backdrop: 0.92;
+  --core-opacity-mesh: 0.35;
+  --core-opacity-mesh-deep: 0.12;
+  --core-opacity-disabled: 0.45;
+
+  /* Type */
+  --core-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --core-font-display: Georgia, "Times New Roman", serif;
+  --core-type-size-xs: 0.6875rem;
+  --core-type-size-sm: 0.8125rem;
+  --core-type-size-md: 0.9375rem;
+  --core-type-size-lg: 1.125rem;
+  --core-type-size-xl: 1.5rem;
+  --core-type-leading-tight: 1.25;
+  --core-type-leading-normal: 1.5;
+  --core-type-tracking-wide: 0.12em;
+  --core-type-weight-regular: 400;
+  --core-type-weight-medium: 500;
+  --core-type-weight-semibold: 600;
+
+  /* Space */
+  --core-space-1: 0.25rem;
+  --core-space-2: 0.5rem;
+  --core-space-3: 0.75rem;
+  --core-space-4: 1rem;
+  --core-space-5: 1.25rem;
+  --core-space-6: 1.5rem;
+  --core-space-8: 2rem;
+  --core-space-header-offset: 4.75rem;
+  --core-radius-sm: 4px;
+  --core-radius-md: 8px;
+  --core-radius-lg: 12px;
+
+  /* State */
+  --core-state-hover-surface: color-mix(in srgb, var(--core-color-accent) 8%, var(--core-color-surface));
+  --core-state-active-surface: color-mix(in srgb, var(--core-color-accent) 12%, var(--core-color-surface));
+  --core-state-focus-ring: 2px solid var(--core-color-accent);
+  --core-state-focus-offset: 3px;
+
+  /* Motion */
+  --core-motion-duration-fast: 120ms;
+  --core-motion-duration-normal: 220ms;
+  --core-motion-duration-slow: 380ms;
+  --core-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --core-motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --core-motion-duration-fast: 0ms;
+    --core-motion-duration-normal: 0ms;
+    --core-motion-duration-slow: 0ms;
+  }
+}
+/* Shared renderer aliases. Keep one palette and one motion scale. */
+:root {
+  --sl-core-bg: var(--core-color-canvas);
+  --sl-core-surface: var(--core-color-surface);
+  --sl-core-text: var(--core-color-text);
+  --sl-core-muted: var(--core-color-muted);
+  --sl-core-accent: var(--core-color-accent);
+  --sl-core-line: var(--core-color-line);
+  --sl-core-motion-fast: var(--core-motion-fast, 160ms);
+  --sl-core-motion-ambient: var(--core-motion-ambient, 8s);
+}
